@@ -3,6 +3,7 @@ import { eliquidMarkup, initEliquid } from "./eliquidSection";
 import { ELIQUID_FLAVORS } from "./eliquidData";
 import fusionOneSystemArchitecture from "@/assets/fusion-one-system-architecture.png.asset.json";
 import fusionOneFinishCollection from "@/assets/fusion-one-finish-collection.png.asset.json";
+import fusionOneChargingCase from "@/assets/fusion-one-charging-case.png.asset.json";
 import royalHeatSeriesAsset from "@/assets/royal-heat-series-2026.png.asset.json";
 import royalSlimAsset from "@/assets/royal-slim-2026.png.asset.json";
 import royalClassicCityAsset from "@/assets/royal-classic-city-2026.png.asset.json";
@@ -585,6 +586,22 @@ export function initProduct(productId: string): () => void {
 
   const inquiryHref = `mailto:support@lusmind.com?subject=${encodeURIComponent(`Distributor inquiry — ${product.name}`)}&body=${encodeURIComponent(`Hello Lusmind team,\n\nI would like to discuss wholesale or customization options for ${product.name}.\n\nCompany:\nMarket:\nEstimated quantity:\nTarget launch date:\n`)}`;
 
+  const accessoryMarkup = currentId === "fusion-one" ? `
+    <section class="fusion-accessory" id="accessory" aria-labelledby="accessory-title">
+      <div class="fusion-accessory__inner page-width">
+        <figure class="fusion-accessory__media reveal">
+          <img src="${fusionOneChargingCase.url}" alt="Blue Fusion One device seated in its matching charging case" loading="lazy" decoding="async" />
+        </figure>
+        <div class="fusion-accessory__copy reveal">
+          <p class="eyebrow">Charging case / Accessory</p>
+          <h2 id="accessory-title">Carry and recharge as one system.</h2>
+          <p>The dedicated charging case keeps Fusion One protected, organized and ready between uses. Its coordinated form and finish extend the device language into a complete portable system.</p>
+          <small>Accessory configuration, finish and availability are confirmed during sampling.</small>
+        </div>
+      </div>
+    </section>
+  ` : "";
+
 
   const makeSeriesPanels = () => SERIES.members.map((m: any) => `
     <article class="series-panel reveal">
@@ -725,6 +742,7 @@ export function initProduct(productId: string): () => void {
       <div class="anchor-rail__inner page-width">
         <a href="#overview">Overview</a>
         <a href="#details">Details</a>
+        ${currentId === "fusion-one" ? '<a href="#accessory">Charging case</a>' : ""}
         <a href="#context">Context</a>
         <a href="#options">Finishes</a>
         <a href="#trade">Trade</a>
@@ -759,6 +777,8 @@ export function initProduct(productId: string): () => void {
         </div>
       </div>
     </section>
+
+    ${accessoryMarkup}
 
     <section class="context-stage context-stage--${product.layout}" id="context" aria-labelledby="context-title">
       <img src="${product.campaign}" alt="" loading="lazy" decoding="async" aria-hidden="true" data-parallax />

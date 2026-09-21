@@ -781,6 +781,64 @@ img {
   font-weight: 600;
 }
 
+.fusion-accessory {
+  color: #111510;
+  background: var(--paper);
+  border-top: 1px solid var(--line-dark);
+}
+
+.fusion-accessory__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  align-items: stretch;
+}
+
+.fusion-accessory__media {
+  min-height: 680px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.fusion-accessory__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fusion-accessory__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 7rem);
+  border-left: 1px solid var(--line-dark);
+}
+
+.fusion-accessory__copy h2 {
+  max-width: 680px;
+  margin: 0.8rem 0 1.4rem;
+  font: 600 clamp(2.6rem, 5vw, 5.6rem)/0.93 var(--display);
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.fusion-accessory__copy > p:not(.eyebrow) {
+  max-width: 530px;
+  margin: 0;
+  color: #687067;
+}
+
+.fusion-accessory__copy small {
+  display: block;
+  max-width: 530px;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-dark);
+  color: #737a71;
+  font-size: 0.68rem;
+}
+
 .context-stage {
   position: relative;
   min-height: min(760px, 82svh);
@@ -1407,6 +1465,14 @@ img {
     gap: 2.5rem;
   }
 
+  .fusion-accessory__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fusion-accessory__media {
+    min-height: 560px;
+  }
+
   .spec-table {
     margin-top: 0;
   }
@@ -1509,6 +1575,22 @@ img {
     min-height: 680px;
   }
 
+  .fusion-accessory__inner {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .fusion-accessory__media {
+    min-height: 0;
+    aspect-ratio: 1122 / 1402;
+  }
+
+  .fusion-accessory__copy {
+    padding: clamp(3rem, 9vw, 5rem) 5vw;
+    border-top: 1px solid var(--line-dark);
+    border-left: 0;
+  }
+
   .context-stage__inner,
   .context-stage--right .context-stage__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -1586,6 +1668,10 @@ img {
 
   .product-section {
     padding-block: 4.2rem;
+  }
+
+  .fusion-accessory__copy h2 {
+    font-size: clamp(2.3rem, 12vw, 3.8rem);
   }
 
   .section-head h2 {
