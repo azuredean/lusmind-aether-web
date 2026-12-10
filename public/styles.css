@@ -60,6 +60,14 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --shadow-deep: 0 38px 90px rgba(0, 0, 0, 0.3);
+  --flavor-glass-ground: #f0f2ed;
+  --flavor-glass-tobacco-text: #55391d;
+  --flavor-glass-vape-text: #164f56;
+  --flavor-glass-tobacco: linear-gradient(115deg, rgba(255, 251, 239, 0.85), rgba(210, 167, 104, 0.4) 48%, rgba(245, 222, 179, 0.7));
+  --flavor-glass-vape: linear-gradient(115deg, rgba(237, 255, 253, 0.88), rgba(113, 203, 209, 0.4) 48%, rgba(194, 238, 237, 0.72));
+  --flavor-glass-edge: rgba(255, 255, 255, 0.82);
+  --flavor-glass-sheen: linear-gradient(175deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.12) 48%, transparent 49%);
+  --flavor-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 6px rgba(31, 52, 45, 0.09), 0 8px 22px rgba(31, 52, 45, 0.08);
 }
 
 *,
@@ -4525,27 +4533,56 @@ body.is-locked:not(.is-menu-open) .site-shell {
 
 .flavor-principles {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px 4vw;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  color: #4f574d;
-  background: #f0f2ed;
+  background: var(--flavor-glass-ground);
 }
 
 .flavor-principles span {
-  min-height: 66px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 112px;
   display: grid;
   place-items: center;
-  border-right: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  padding: 22px 18px;
+  border: 1px solid var(--flavor-glass-edge);
+  border-radius: 8px;
+  box-shadow: var(--flavor-glass-shadow);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
   text-align: center;
   text-transform: uppercase;
+  text-wrap: balance;
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
 }
 
-.flavor-principles span:last-child {
-  border-right: 0;
+.flavor-principles span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 28%;
+  border-radius: 0 0 50% 50% / 0 0 20% 20%;
+  background: var(--flavor-glass-sheen);
+  pointer-events: none;
+}
+
+.flavor-principles__tobacco {
+  color: var(--flavor-glass-tobacco-text);
+  background: var(--flavor-glass-tobacco);
+}
+
+.flavor-principles__vape {
+  color: var(--flavor-glass-vape-text);
+  background: var(--flavor-glass-vape);
 }
 
 .flavor-system {
@@ -5086,15 +5123,14 @@ body.is-locked:not(.is-menu-open) .site-shell {
   }
 
   .flavor-principles {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 14px 4vw;
   }
 
-  .flavor-principles span:nth-child(2) {
-    border-right: 0;
-  }
-
-  .flavor-principles span:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--border);
+  .flavor-principles span {
+    min-height: 88px;
+    padding: 16px 10px;
+    font-size: 12px;
   }
 
   .flavor-system__intro,

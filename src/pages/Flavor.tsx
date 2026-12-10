@@ -519,11 +519,9 @@ const Flavor = () => {
           </div>
         </section>
 
-        <div className="flavor-principles" aria-label="Flavor system principles">
-          <span>Profile architecture</span>
-          <span>Delivery calibration</span>
-          <span>Market localization</span>
-          <span>Reference control</span>
+        <div className="flavor-principles" aria-label="Flavor families">
+          <span className="flavor-principles__tobacco">TOBACCO FLAVORS</span>
+          <span className="flavor-principles__vape">NEXT-GENERATION VAPE FLAVORS</span>
         </div>
 
         <section
