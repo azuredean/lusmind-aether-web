@@ -60,14 +60,15 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --shadow-deep: 0 38px 90px rgba(0, 0, 0, 0.3);
-  --flavor-glass-ground: #f0f2ed;
-  --flavor-glass-tobacco-text: #55391d;
-  --flavor-glass-vape-text: #164f56;
-  --flavor-glass-tobacco: linear-gradient(115deg, rgba(255, 251, 239, 0.85), rgba(210, 167, 104, 0.4) 48%, rgba(245, 222, 179, 0.7));
-  --flavor-glass-vape: linear-gradient(115deg, rgba(237, 255, 253, 0.88), rgba(113, 203, 209, 0.4) 48%, rgba(194, 238, 237, 0.72));
-  --flavor-glass-edge: rgba(255, 255, 255, 0.82);
-  --flavor-glass-sheen: linear-gradient(175deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.12) 48%, transparent 49%);
-  --flavor-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 6px rgba(31, 52, 45, 0.09), 0 8px 22px rgba(31, 52, 45, 0.08);
+  --flavor-glass-ground: #d4dedd;
+  --flavor-glass-tobacco-text: #493626;
+  --flavor-glass-vape-text: #163e46;
+  --flavor-glass-tobacco: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.12) 35%, rgba(186, 143, 90, 0.19) 76%, rgba(255, 244, 218, 0.78)), linear-gradient(112deg, #e5ded2, #f7f4ee 38%, #c6b59c 100%);
+  --flavor-glass-vape: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.12) 35%, rgba(57, 145, 164, 0.17) 76%, rgba(218, 253, 255, 0.8)), linear-gradient(112deg, #d0e4e5, #f0f7f8 38%, #9abec8 100%);
+  --flavor-glass-edge: rgba(255, 255, 255, 0.92);
+  --flavor-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0.62));
+  --flavor-glass-refraction: linear-gradient(90deg, rgba(255, 255, 255, 0.68), transparent 3%, transparent 97%, rgba(255, 255, 255, 0.68)), linear-gradient(180deg, transparent 70%, rgba(255, 255, 255, 0.06) 88%, rgba(255, 255, 255, 0.85) 98%, rgba(41, 67, 70, 0.14));
+  --flavor-glass-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.95), inset 0 12px 18px -16px rgba(49, 62, 63, 0.36), inset 0 -12px 18px -16px rgba(49, 62, 63, 0.4), inset 2px 0 4px rgba(255, 255, 255, 0.65), inset -2px 0 4px rgba(255, 255, 255, 0.65);
 }
 
 *,
@@ -4534,10 +4535,8 @@ body.is-locked:not(.is-menu-open) .site-shell {
 .flavor-principles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding: 18px 4vw;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  gap: 1px;
+  padding: 0;
   background: var(--flavor-glass-ground);
 }
 
@@ -4546,12 +4545,12 @@ body.is-locked:not(.is-menu-open) .site-shell {
   isolation: isolate;
   overflow: hidden;
   min-width: 0;
-  min-height: 112px;
+  min-height: 136px;
   display: grid;
   place-items: center;
   padding: 22px 18px;
   border: 1px solid var(--flavor-glass-edge);
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: var(--flavor-glass-shadow);
   font-family: var(--display);
   font-size: 18px;
@@ -4561,17 +4560,27 @@ body.is-locked:not(.is-menu-open) .site-shell {
   text-align: center;
   text-transform: uppercase;
   text-wrap: balance;
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
 }
 
 .flavor-principles span::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 28%;
-  border-radius: 0 0 50% 50% / 0 0 20% 20%;
+  inset: 3px 2px 46%;
+  border-bottom: 1px solid var(--flavor-glass-edge);
+  border-radius: 0 0 50% 50% / 0 0 32% 32%;
   background: var(--flavor-glass-sheen);
+  pointer-events: none;
+}
+
+.flavor-principles span::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--flavor-glass-refraction);
   pointer-events: none;
 }
 
@@ -5123,12 +5132,12 @@ body.is-locked:not(.is-menu-open) .site-shell {
   }
 
   .flavor-principles {
-    gap: 10px;
-    padding: 14px 4vw;
+    gap: 1px;
+    padding: 0;
   }
 
   .flavor-principles span {
-    min-height: 88px;
+    min-height: 104px;
     padding: 16px 10px;
     font-size: 12px;
   }
