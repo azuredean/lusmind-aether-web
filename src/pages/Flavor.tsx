@@ -516,14 +516,6 @@ const Flavor = () => {
               fetchPriority="high"
               sizes="100vw"
             />
-            <div className="flavor-hero__legend" aria-label="Flavor dimensions">
-              <span>Sweetness</span>
-              <span>Cooling</span>
-              <span>Acidity</span>
-              <span>Body</span>
-              <span>Aroma</span>
-              <span>Finish</span>
-            </div>
           </div>
         </section>
 
