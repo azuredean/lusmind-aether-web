@@ -9,8 +9,7 @@ import {
 import { Link } from "react-router-dom";
 import { startFlavorHeadingDecode } from "@/lusmind/articleHeadingDecode";
 import { useStylesheet } from "@/lusmind/useStylesheet";
-import royalSlimAsset from "@/assets/royal-slim-2026.png.asset.json";
-import royalClassicCityAsset from "@/assets/royal-classic-city-2026.png.asset.json";
+import "@/lusmind/flavor-subpages.css";
 
 const LiquidFlavorBackground = lazy(
   () => import("@/lusmind/LiquidFlavorBackground"),
@@ -19,14 +18,14 @@ const LiquidFlavorBackground = lazy(
 const PRODUCTS = [
   {
     href: "/products/royal-slim",
-    image: royalSlimAsset.url,
+    image: "/assets/products/royal-slim.webp",
     name: "Royal Slim",
     note: "Royal Heat series",
     code: "01A",
   },
   {
     href: "/products/royal-classic",
-    image: royalClassicCityAsset.url,
+    image: "/assets/products/royal-classic.webp",
     name: "Royal Classic",
     note: "Royal Heat series",
     code: "01B",
@@ -519,10 +518,43 @@ const Flavor = () => {
           </div>
         </section>
 
-        <div className="flavor-principles" aria-label="Flavor families">
-          <span className="flavor-principles__tobacco">TOBACCO FLAVORS</span>
-          <span className="flavor-principles__vape">NEXT-GENERATION VAPE FLAVORS</span>
-        </div>
+        <nav
+          className="flavor-principles flavor-principles--interactive"
+          aria-label="Flavor families"
+        >
+          <Link
+            to="/flavor/tobacco"
+            className="flavor-principles__link flavor-principles__link--tobacco"
+          >
+            <span className="flavor-principles__meta">
+              <small className="flavor-principles__kicker">
+                DIVISION 01 · INTERACTIVE 3D LEAF SYSTEM
+              </small>
+              <strong className="flavor-principles__title">
+                TOBACCO FLAVORS
+              </strong>
+            </span>
+            <span className="flavor-principles__cta">
+              Enter 3D Stage <i aria-hidden="true">↗</i>
+            </span>
+          </Link>
+          <Link
+            to="/flavor/next-gen"
+            className="flavor-principles__link flavor-principles__link--vape"
+          >
+            <span className="flavor-principles__meta">
+              <small className="flavor-principles__kicker">
+                DIVISION 02 · MOLECULAR &amp; BOTANICAL SIGNATURES
+              </small>
+              <strong className="flavor-principles__title">
+                NEXT-GENERATION VAPE FLAVORS
+              </strong>
+            </span>
+            <span className="flavor-principles__cta">
+              Explore Profiles <i aria-hidden="true">↗</i>
+            </span>
+          </Link>
+        </nav>
 
         <section
           className="flavor-system page-width"

@@ -34,7 +34,7 @@ function visibleText(html) {
 const sitemap = await read("public/sitemap.xml");
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/lusmind\.com[^<]*)<\/loc>/g)].map((match) => match[1]);
 
-if (urls.length !== 10) fail(`Expected 10 canonical sitemap URLs, found ${urls.length}.`);
+if (urls.length !== 12) fail(`Expected 12 canonical sitemap URLs, found ${urls.length}.`);
 if (new Set(urls).size !== urls.length) fail("Sitemap contains duplicate URLs.");
 
 const titles = [];

@@ -4,6 +4,8 @@ import SeoHead from "./components/SeoHead";
 
 const Home = lazy(() => import("./pages/Home"));
 const Flavor = lazy(() => import("./pages/Flavor"));
+const FlavorTobacco = lazy(() => import("./pages/FlavorTobacco"));
+const FlavorNextGen = lazy(() => import("./pages/FlavorNextGen"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -37,6 +39,8 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/flavor" element={<Flavor />} />
+        <Route path="/flavor/tobacco" element={<FlavorTobacco />} />
+        <Route path="/flavor/next-gen" element={<FlavorNextGen />} />
         {/* Legacy URL from the original e-liquid category. */}
         <Route path="/e-liquid" element={<Navigate to="/products/e-liquid" replace />} />
         <Route path="/products/:productId" element={<ProductPage />} />

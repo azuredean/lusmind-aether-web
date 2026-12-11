@@ -1,0 +1,2889 @@
+/* ==========================================================================
+   LUSMIND FLAVOR SUBPAGES — TOBACCO 3D & NEXT-GENERATION VAPE FLAVORS
+   Bundled via Vite so base /styles.css remains active through useStylesheet.
+   ========================================================================== */
+
+/* Soft ambient focus treatment on subpages — replaces jarring wireframe outlines */
+.flavor-subpage button:focus:not(:focus-visible),
+.flavor-subpage a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.flavor-subpage .tobacco-dock__item:focus-visible,
+.flavor-subpage .tobacco-pack-switch__btn:focus-visible,
+.flavor-subpage .tobacco-hotspot:focus-visible,
+.flavor-subpage .tobacco-dossier__quicklist button:focus-visible,
+.flavor-subpage .tobacco-dossier__reset:focus-visible,
+.flavor-subpage .nextgen-selector__item:focus-visible,
+.flavor-subpage .nextgen-visual-frame__nav button:focus-visible,
+.flavor-subpage .tobacco-coil-bench__switch button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(212, 166, 82, 0.42);
+}
+
+.flavor-subpage--nextgen .nextgen-selector__item:focus-visible,
+.flavor-subpage--nextgen .nextgen-visual-frame__nav button:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--nextgen-accent) 36%, transparent);
+}
+
+/* ---- Upgrade /flavor 2-Column Flavor Families Bar into Interactive Portals ---- */
+
+.flavor-page .flavor-principles.flavor-principles--interactive {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #eff1ec;
+}
+
+.flavor-page .flavor-principles--interactive span {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.flavor-principles--interactive .flavor-principles__link {
+  position: relative;
+  display: flex;
+  height: 66px;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 clamp(20px, 3.6vw, 48px);
+  border-right: 1px solid var(--border);
+  color: #1c221b;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background-color 340ms var(--ease-out),
+    color 340ms var(--ease-out);
+}
+
+.flavor-principles--interactive .flavor-principles__link:last-child {
+  border-right: 0;
+}
+
+.flavor-principles--interactive .flavor-principles__link::before {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 380ms var(--ease-out);
+}
+
+.flavor-principles__link--tobacco::before {
+  background: #a31927;
+}
+
+.flavor-principles__link--vape::before {
+  background: #8dbb00;
+}
+
+.flavor-principles__link--tobacco:hover {
+  color: #f7f4ec;
+  background: #120c0d;
+}
+
+.flavor-principles__link--vape:hover {
+  color: #11160f;
+  background: #e5ecd9;
+}
+
+.flavor-principles--interactive .flavor-principles__link:hover::before {
+  transform: scaleX(1);
+}
+
+.flavor-page .flavor-principles--interactive .flavor-principles__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.12;
+}
+
+.flavor-principles__kicker {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
+.flavor-principles__title {
+  font-family: var(--display);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.flavor-page .flavor-principles--interactive .flavor-principles__cta {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 1px solid rgba(19, 24, 18, 0.18);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 260ms var(--ease-out);
+}
+
+.flavor-principles__cta i {
+  font-style: normal;
+}
+
+.flavor-principles__link--tobacco:hover .flavor-principles__cta {
+  border-color: rgba(242, 237, 226, 0.34);
+  background: #a31927;
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.flavor-principles__link--vape:hover .flavor-principles__cta {
+  border-color: rgba(17, 22, 15, 0.36);
+  background: var(--acid);
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+/* ---- Shared Subpage Division Subbar ---- */
+
+.flavor-site-header--dark {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 24, 21, 0.92) 0%,
+    rgba(36, 29, 26, 0.86) 100%
+  );
+  border-bottom: 0;
+  box-shadow: 0 12px 32px rgba(14, 10, 9, 0.24);
+}
+
+.flavor-subbar {
+  position: fixed;
+  z-index: 440;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 42px;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.flavor-subbar--dark {
+  color: rgba(247, 242, 234, 0.86);
+  background: linear-gradient(
+    180deg,
+    rgba(44, 35, 31, 0.78) 0%,
+    rgba(38, 31, 27, 0.64) 100%
+  );
+  border-bottom: 0;
+  box-shadow: 0 14px 36px rgba(16, 12, 10, 0.22);
+}
+
+.flavor-subbar--light {
+  color: #252b23;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 247, 242, 0.9) 0%,
+    rgba(246, 247, 242, 0.78) 100%
+  );
+  border-bottom: 0;
+  box-shadow: 0 10px 28px rgba(15, 20, 14, 0.06);
+}
+
+.flavor-subbar__inner {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flavor-subbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.76;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+}
+
+.flavor-subbar__back:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.flavor-subbar__tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  height: 100%;
+}
+
+.flavor-subbar__tabs a {
+  position: relative;
+  display: inline-flex;
+  height: 100%;
+  align-items: center;
+  gap: 7px;
+  opacity: 0.62;
+  transition: opacity 220ms ease;
+}
+
+.flavor-subbar__tabs a span {
+  opacity: 0.65;
+}
+
+.flavor-subbar__tabs a:hover,
+.flavor-subbar__tabs a.is-active {
+  opacity: 1;
+}
+
+.flavor-subbar__tabs a.is-active::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  content: "";
+}
+
+.flavor-subbar--dark .flavor-subbar__tabs a.is-active::after {
+  background: #c93545;
+}
+
+.flavor-subbar--light .flavor-subbar__tabs a.is-active::after {
+  background: #151914;
+}
+
+/* ==========================================================================
+   PAGE 1: /flavor/tobacco — 3D ROYAL CLASSIC & FLOATING TOBACCO LEAVES
+   ========================================================================== */
+
+.flavor-page.flavor-subpage--tobacco {
+  background: #2f2622;
+  color: #f7f3eb;
+}
+
+.tobacco-stage {
+  --tobacco-accent: #c93545;
+  position: relative;
+  height: 100dvh;
+  min-height: 720px;
+  max-height: 980px;
+  padding-top: calc(var(--header-height) + 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(182, 146, 118, 0.38), rgba(74, 58, 50, 0.16) 44%, transparent 72%),
+    linear-gradient(180deg, #342926 0%, #2c2320 100%);
+  transition: background 520ms ease;
+}
+
+.tobacco-stage.is-slim {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(206, 174, 134, 0.42), rgba(84, 68, 54, 0.18) 46%, transparent 74%),
+    linear-gradient(180deg, #332c26 0%, #2b2420 100%);
+}
+
+.tobacco-stage__viewport,
+.tobacco-stage__canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tobacco-stage__viewport {
+  z-index: 1;
+}
+
+.tobacco-stage__canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.tobacco-stage__loading,
+.tobacco-stage__fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: rgba(244, 241, 234, 0.54);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Projected 3D Cigarette Hotspots */
+.tobacco-stage__hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tobacco-hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  color: #faf6ee;
+  background: linear-gradient(
+    145deg,
+    rgba(38, 30, 27, 0.78) 0%,
+    rgba(22, 17, 15, 0.84) 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(10, 7, 6, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.tobacco-hotspot:hover,
+.tobacco-hotspot.is-hovered,
+.tobacco-hotspot.is-active {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tobacco-accent) 26%, rgba(30, 23, 20, 0.92)),
+    rgba(22, 17, 15, 0.94)
+  );
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--tobacco-accent) 34%, rgba(10, 7, 6, 0.48)),
+    inset 0 1px 0 color-mix(in srgb, var(--tobacco-accent) 55%, rgba(255, 255, 255, 0.3));
+}
+
+.tobacco-hotspot.is-active .tobacco-hotspot__code {
+  color: var(--tobacco-accent);
+  font-weight: 700;
+}
+
+/* HUD Layer over 3D Canvas — leaves wide center corridor open for the 3D pack! */
+.tobacco-stage__hud {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: clamp(18px, 2.6dvh, 32px);
+  padding-bottom: 12px;
+  pointer-events: none;
+}
+
+.tobacco-stage__headline {
+  pointer-events: auto;
+  width: min(316px, 26.5vw);
+  flex-shrink: 0;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 23, 20, 0.62) 0%,
+    rgba(24, 19, 17, 0.34) 70%,
+    rgba(24, 19, 17, 0.08) 100%
+  );
+  box-shadow:
+    0 24px 56px -16px rgba(10, 7, 6, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+.tobacco-stage__eyebrow {
+  color: rgba(247, 242, 234, 0.72);
+  margin-bottom: 9px;
+  font-size: 9px;
+}
+
+.tobacco-stage__eyebrow span {
+  color: var(--tobacco-accent);
+}
+
+.tobacco-stage__headline h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.22vw, 34px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tobacco-stage__subcopy {
+  margin: 10px 0 0;
+  color: rgba(242, 236, 226, 0.8);
+  font-size: 12px;
+  line-height: 1.48;
+}
+
+.tobacco-stage__subcopy strong {
+  color: #fff;
+}
+
+/* Luxury Royal Classic <-> Royal Slim Switcher — borderless sculpted glass capsule */
+.tobacco-pack-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+  padding: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 17, 15, 0.72) 0%,
+    rgba(34, 27, 24, 0.56) 100%
+  );
+  box-shadow:
+    0 14px 36px rgba(8, 6, 5, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tobacco-pack-switch__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(244, 241, 234, 0.66);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 260ms ease,
+    background 260ms ease,
+    color 240ms ease;
+}
+
+.tobacco-pack-switch__btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tobacco-pack-switch__btn--classic.is-active {
+  background: linear-gradient(
+    135deg,
+    rgba(176, 30, 46, 0.48) 0%,
+    rgba(122, 18, 30, 0.28) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(154, 24, 38, 0.28),
+    inset 0 1px 0 rgba(255, 190, 196, 0.28);
+  color: #fff;
+}
+
+.tobacco-pack-switch__btn--slim.is-active {
+  background: linear-gradient(
+    135deg,
+    rgba(216, 170, 88, 0.4) 0%,
+    rgba(156, 114, 48, 0.2) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(196, 152, 74, 0.26),
+    inset 0 1px 0 rgba(252, 230, 178, 0.34);
+  color: #fff;
+}
+
+.tobacco-pack-switch__code {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: rgba(244, 241, 234, 0.48);
+}
+
+.tobacco-pack-switch__btn--classic.is-active .tobacco-pack-switch__code {
+  color: #ff8c98;
+}
+
+.tobacco-pack-switch__btn--slim.is-active .tobacco-pack-switch__code {
+  color: #f1cf88;
+}
+
+.tobacco-pack-switch__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tobacco-pack-switch__meta strong {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.tobacco-pack-switch__meta small {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  color: rgba(244, 241, 234, 0.62);
+  white-space: nowrap;
+}
+
+.tobacco-stage__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(10, 7, 6, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 236, 0.9);
+}
+
+.tobacco-stage__pulse {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--tobacco-accent);
+  box-shadow: 0 0 10px var(--tobacco-accent);
+  animation: tobacco-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes tobacco-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+/* Right Minimal Glassmorphic Cultivar Dossier — borderless gradient + ambient shadow */
+.tobacco-dossier {
+  pointer-events: auto;
+  width: min(252px, 22vw);
+  max-height: calc(100dvh - 228px);
+  overflow-y: auto;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 16px;
+  padding: 15px 16px;
+  background: linear-gradient(
+    158deg,
+    rgba(36, 29, 25, 0.64) 0%,
+    rgba(22, 17, 15, 0.52) 100%
+  );
+  box-shadow:
+    0 28px 68px -12px rgba(10, 7, 6, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  scrollbar-width: thin;
+  transition: box-shadow 340ms ease, background 340ms ease;
+}
+
+.tobacco-dossier.is-populated {
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--tobacco-accent) 11%, rgba(36, 29, 25, 0.68)) 0%,
+    rgba(22, 17, 15, 0.56) 100%
+  );
+  box-shadow:
+    0 28px 72px -12px color-mix(in srgb, var(--tobacco-accent) 22%, rgba(10, 7, 6, 0.5)),
+    inset 0 1px 0 color-mix(in srgb, var(--tobacco-accent) 36%, rgba(255, 255, 255, 0.16));
+}
+
+.tobacco-dossier__body {
+  animation: dossier-fade 300ms var(--ease-out);
+}
+
+@keyframes dossier-fade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tobacco-dossier__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.tobacco-dossier__badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tobacco-accent) 38%, rgba(255, 255, 255, 0.08)),
+    color-mix(in srgb, var(--tobacco-accent) 18%, transparent)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tobacco-dossier__reset {
+  border: 0;
+  padding: 2px 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+  background: none;
+  color: rgba(244, 241, 234, 0.6);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tobacco-dossier__reset:hover {
+  color: #fff;
+}
+
+.tobacco-dossier__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+}
+
+.tobacco-dossier__headline {
+  margin: 5px 0 11px;
+  color: rgba(242, 237, 228, 0.8);
+  font-size: 11px;
+  line-height: 1.44;
+}
+
+.tobacco-dossier__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.tobacco-dossier__tags li {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.085);
+  color: rgba(250, 246, 238, 0.92);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tobacco-dossier__bars {
+  display: grid;
+  gap: 7px;
+  padding-top: 8px;
+  margin-bottom: 11px;
+}
+
+.tobacco-bar__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.72);
+}
+
+.tobacco-bar__meta b {
+  font-weight: 600;
+  color: #fff;
+}
+
+.tobacco-bar__track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tobacco-bar__track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--tobacco-accent),
+    color-mix(in srgb, var(--tobacco-accent) 68%, #fff)
+  );
+  transition: width 460ms var(--ease-out);
+}
+
+.tobacco-dossier__foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 236, 0.78);
+}
+
+/* Idle Dossier State — Minimal Leaf Index */
+.tobacco-dossier__idle .eyebrow {
+  color: var(--tobacco-accent);
+  margin-bottom: 9px;
+  font-size: 8.5px;
+}
+
+.tobacco-dossier__quicklist {
+  display: grid;
+  gap: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tobacco-dossier__quicklist button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 6px 18px 1fr;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #f7f3eb;
+  text-align: left;
+  cursor: pointer;
+  transition: padding-left 200ms var(--ease-out), background-color 200ms ease;
+}
+
+.tobacco-dossier__quicklist button:hover {
+  padding-left: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tobacco-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tobacco-dossier__quicklist b {
+  color: rgba(244, 241, 234, 0.48);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 400;
+}
+
+.tobacco-dossier__quicklist strong {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom 6-Cultivar Floating Glass Dock — borderless sculptural gradient ribbon */
+.tobacco-dock-wrap {
+  position: relative;
+  z-index: 3;
+  padding-bottom: 16px;
+}
+
+.tobacco-dock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 29, 25, 0.72) 0%,
+    rgba(22, 17, 15, 0.8) 100%
+  );
+  box-shadow:
+    0 24px 60px rgba(8, 6, 5, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+.tobacco-dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+
+.tobacco-dock__item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tobacco-dock__item.is-active {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tobacco-accent) 28%, rgba(44, 34, 30, 0.65)) 0%,
+    color-mix(in srgb, var(--tobacco-accent) 12%, rgba(28, 22, 19, 0.72)) 100%
+  );
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--tobacco-accent) 24%, rgba(0, 0, 0, 0.3)),
+    inset 0 1px 0 color-mix(in srgb, var(--tobacco-accent) 44%, rgba(255, 255, 255, 0.18));
+}
+
+.tobacco-dock__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tobacco-dock__head i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tobacco-dock__head b {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  color: rgba(244, 241, 234, 0.56);
+}
+
+.tobacco-dock__item strong {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f7f4ec;
+}
+
+.tobacco-dock__item small {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.07em;
+  color: rgba(244, 241, 234, 0.48);
+  text-transform: uppercase;
+}
+
+/* ---- Tobacco Engineering Section (Warm Ivory Architectural Surface) ---- */
+
+.tobacco-tech {
+  padding-block: clamp(88px, 11vw, 156px);
+  color: #171515;
+  background: #f3f0e8;
+}
+
+.tobacco-tech__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 84px);
+}
+
+.tobacco-tech__header .eyebrow {
+  grid-column: 1 / -1;
+  color: #8f1825;
+  margin-bottom: -16px;
+}
+
+.tobacco-tech__header h2,
+.tobacco-atlas__intro h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(42px, 5vw, 82px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tobacco-tech__header > p:not(.eyebrow) {
+  margin: 0;
+  color: #4f4847;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.tobacco-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(23, 21, 21, 0.16);
+  border-bottom: 1px solid rgba(23, 21, 21, 0.16);
+}
+
+.tobacco-pillar-card {
+  padding: 34px clamp(20px, 2.8vw, 40px);
+  border-right: 1px solid rgba(23, 21, 21, 0.16);
+}
+
+.tobacco-pillar-card:first-child {
+  padding-left: 0;
+}
+
+.tobacco-pillar-card:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.tobacco-pillar-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.tobacco-pillar-card__idx {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #7b7170;
+}
+
+.tobacco-pillar-card__metric {
+  text-align: right;
+}
+
+.tobacco-pillar-card__metric b {
+  display: block;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #8f1825;
+}
+
+.tobacco-pillar-card__metric small {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: #6f6665;
+}
+
+.tobacco-pillar-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.tobacco-pillar-card__sub {
+  margin: 0 0 14px;
+  color: #8f1825;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tobacco-pillar-card__body {
+  margin: 0;
+  color: #534c4b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Hardware × E-Liquid Co-Engineering — Full-Bleed High-Key White Studio Section */
+.tobacco-coengineering-section {
+  position: relative;
+  overflow: hidden;
+  background: #fcfbf9;
+  color: #171515;
+}
+
+.tobacco-coengineering-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tobacco-coengineering-section__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.44) 44%,
+      rgba(255, 255, 255, 0.04) 76%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0) 24%,
+      rgba(255, 255, 255, 0) 78%,
+      rgba(255, 255, 255, 0.34) 100%
+    );
+}
+
+.tobacco-coengineering {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(76px, 9vw, 132px);
+}
+
+/* Left-weighted editorial layout leaves right 42% precision coil & pipette photography unobstructed */
+.tobacco-coil-bench {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 660px;
+}
+
+.tobacco-coil-bench__intro .eyebrow {
+  color: #8f1825;
+  margin-bottom: 12px;
+}
+
+.tobacco-coil-bench__intro h3 {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #171414;
+}
+
+.tobacco-coil-bench__intro > p {
+  margin: 0 0 22px;
+  color: #4a4342;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+.tobacco-coil-bench__switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 32px rgba(23, 21, 21, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tobacco-coil-bench__switch button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #36302f;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 240ms ease;
+}
+
+.tobacco-coil-bench__switch button:hover {
+  background: rgba(23, 21, 21, 0.05);
+}
+
+.tobacco-coil-bench__switch button span {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.tobacco-coil-bench__switch button.is-active {
+  background: linear-gradient(135deg, #9d1b29 0%, #74121d 100%);
+  box-shadow: 0 10px 24px rgba(143, 24, 37, 0.28);
+  color: #fff;
+}
+
+.tobacco-coil-bench__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+}
+
+.tobacco-coil-bench__readout {
+  padding: 26px 28px;
+  border: 0;
+  border-radius: 18px;
+  color: #191616;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(250, 248, 244, 0.72) 100%
+  );
+  box-shadow:
+    0 28px 72px -18px rgba(23, 21, 21, 0.14),
+    0 6px 20px -6px rgba(23, 21, 21, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.tobacco-coil-bench__head span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #8f1825;
+  margin-bottom: 6px;
+}
+
+.tobacco-coil-bench__head strong {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: #161313;
+}
+
+.tobacco-coil-bench__desc {
+  margin: 12px 0 20px;
+  color: #4f4847;
+  font-size: 13.5px;
+  line-height: 1.58;
+}
+
+.tobacco-coil-bench__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+  padding-top: 14px;
+}
+
+.tobacco-coil-bench__grid > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(23, 21, 21, 0.035);
+}
+
+.tobacco-coil-bench__grid .is-wide {
+  grid-column: 1 / -1;
+}
+
+.tobacco-coil-bench__grid dt {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #776d6b;
+  margin-bottom: 3px;
+}
+
+.tobacco-coil-bench__grid dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #171414;
+}
+
+/* ---- Tobacco 6-Cultivar Trade Matrix ---- */
+
+.tobacco-atlas {
+  padding-block: clamp(88px, 10vw, 148px);
+  background: #0b090a;
+  color: #f4f1ea;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tobacco-atlas__intro {
+  max-width: 780px;
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
+.tobacco-atlas__intro .eyebrow {
+  color: #d44252;
+  margin-bottom: 16px;
+}
+
+.tobacco-atlas__intro > p:not(.eyebrow) {
+  margin: 20px 0 0;
+  color: rgba(244, 241, 234, 0.7);
+  font-size: 16px;
+}
+
+.tobacco-atlas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tobacco-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 260ms ease, background-color 260ms ease;
+}
+
+.tobacco-card:hover,
+.tobacco-card.is-selected {
+  border-color: rgba(212, 66, 82, 0.65);
+  background: rgba(163, 25, 39, 0.09);
+}
+
+.tobacco-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tobacco-card__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tobacco-card__top b {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(244, 241, 234, 0.52);
+}
+
+.tobacco-card__badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.11em;
+  color: rgba(244, 241, 234, 0.62);
+}
+
+.tobacco-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.tobacco-card__cn {
+  margin: 5px 0 14px;
+  color: rgba(244, 241, 234, 0.54);
+  font-size: 12px;
+}
+
+.tobacco-card__headline {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tobacco-card__morph {
+  margin: 0 0 18px;
+  color: rgba(244, 241, 234, 0.7);
+  font-size: 12.5px;
+  line-height: 1.52;
+}
+
+.tobacco-card__market {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tobacco-card__market span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 241, 234, 0.45);
+  margin-bottom: 4px;
+}
+
+.tobacco-card__market p {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.tobacco-card__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f1ea;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 220ms ease;
+}
+
+.tobacco-card__trigger:hover {
+  border-color: #c93545;
+  background: #8f1825;
+  color: #fff;
+}
+
+/* ==========================================================================
+   PAGE 2: /flavor/next-gen — NEXT-GENERATION VAPE FLAVORS GALLERY
+   ========================================================================== */
+
+.flavor-page.flavor-subpage--nextgen {
+  --nextgen-accent: #7a9e1a;
+  --nextgen-tint: rgba(182, 224, 58, 0.12);
+  background: #f6f7f2;
+  color: #151914;
+}
+
+.nextgen-showcase {
+  padding-top: calc(var(--header-height) + 42px + clamp(16px, 2vw, 26px));
+  padding-bottom: clamp(64px, 8vw, 120px);
+  background:
+    radial-gradient(circle at 78% 18%, var(--nextgen-tint), transparent 44%),
+    #f6f7f2;
+  transition: background 600ms ease;
+}
+
+.nextgen-showcase__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(260px, 0.72fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(18px, 2.2vw, 26px);
+}
+
+.nextgen-showcase__intro .eyebrow {
+  color: #536050;
+  margin-bottom: 10px;
+}
+
+.nextgen-showcase__intro h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.85vw, 58px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.062em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.nextgen-showcase__lede {
+  margin: 0;
+  color: #4f574d;
+  font-size: 14px;
+  line-height: 1.56;
+}
+
+.nextgen-gallery {
+  display: grid;
+  grid-template-columns: minmax(265px, 340px) minmax(0, 1fr);
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f9faf6 100%);
+  box-shadow:
+    0 36px 96px -22px rgba(15, 20, 14, 0.13),
+    0 10px 28px -8px rgba(15, 20, 14, 0.05);
+}
+
+.nextgen-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-right: 0;
+  background: linear-gradient(180deg, #f5f7f0 0%, #edf0e6 100%);
+}
+
+.nextgen-selector__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px 8px;
+  border-bottom: 0;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.11em;
+  color: #677065;
+}
+
+.nextgen-selector__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    box-shadow 260ms ease,
+    padding-left 240ms var(--ease-out);
+}
+
+.nextgen-selector__bar {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 5px;
+  width: 3px;
+  border-radius: 999px;
+  transform: scaleY(0);
+  transition: transform 280ms var(--ease-out);
+}
+
+.nextgen-selector__item:hover {
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.nextgen-selector__item.is-active {
+  padding-left: 20px;
+  background: #ffffff;
+  box-shadow:
+    0 12px 30px -10px rgba(15, 20, 14, 0.14),
+    0 2px 8px rgba(15, 20, 14, 0.04);
+}
+
+.nextgen-selector__item.is-active .nextgen-selector__bar {
+  transform: scaleY(1);
+}
+
+.nextgen-selector__code {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #778075;
+}
+
+.nextgen-selector__item.is-active .nextgen-selector__code {
+  color: #151914;
+  font-weight: 700;
+}
+
+.nextgen-selector__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nextgen-selector__text strong {
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.nextgen-selector__text small {
+  color: #697267;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.nextgen-selector__arrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  opacity: 0.25;
+  transition: opacity 220ms ease, transform 220ms var(--ease-out);
+}
+
+.nextgen-selector__item.is-active .nextgen-selector__arrow,
+.nextgen-selector__item:hover .nextgen-selector__arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.nextgen-stage-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nextgen-visual-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #f3f4ef;
+  border-bottom: 0;
+}
+
+.nextgen-visual-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 920ms var(--ease-out);
+  pointer-events: none;
+}
+
+.nextgen-visual-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.nextgen-visual-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.nextgen-visual-frame__topbar {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nextgen-visual-frame__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.46) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(15, 20, 14, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #131812;
+}
+
+.nextgen-visual-frame__tag i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.nextgen-visual-frame__nav {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.46) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(15, 20, 14, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: #131812;
+}
+
+.nextgen-visual-frame__nav button {
+  width: 30px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.nextgen-visual-frame__nav button:hover {
+  background: rgba(19, 24, 18, 0.08);
+}
+
+.nextgen-visual-frame__nav span {
+  padding-inline: 8px;
+  border: 0;
+}
+
+.nextgen-visual-frame__caption {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  box-shadow:
+    0 18px 46px rgba(15, 20, 14, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.nextgen-visual-frame__cn {
+  margin: 0 0 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--nextgen-accent);
+  font-weight: 700;
+}
+
+.nextgen-visual-frame__caption h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #111610;
+}
+
+.nextgen-visual-frame__tagline {
+  margin: 4px 0 0;
+  color: #262e25;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.nextgen-visual-frame__diff {
+  max-width: 310px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--nextgen-accent) 16%, rgba(255, 255, 255, 0.44)),
+    rgba(255, 255, 255, 0.26)
+  );
+  box-shadow:
+    inset 3px 0 0 color-mix(in srgb, var(--nextgen-accent) 72%, transparent),
+    0 8px 20px rgba(15, 20, 14, 0.06);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  font-size: 11px;
+  line-height: 1.42;
+  color: #1e251d;
+}
+
+.nextgen-visual-frame__diff strong {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: #10150f;
+}
+
+.nextgen-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 24px;
+  padding: 24px;
+}
+
+.nextgen-readout__story .eyebrow {
+  color: var(--nextgen-accent);
+  margin-bottom: 10px;
+}
+
+.nextgen-readout__desc {
+  margin: 0 0 20px;
+  color: #474f45;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.nextgen-pyramid {
+  display: grid;
+  gap: 10px;
+}
+
+.nextgen-pyramid__tier {
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f8f9f5 0%, #f1f3ec 100%);
+  box-shadow:
+    inset 3px 0 0 color-mix(in srgb, var(--nextgen-accent) 72%, transparent),
+    0 8px 24px -12px rgba(15, 20, 14, 0.09);
+}
+
+.nextgen-pyramid__phase {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: #636c61;
+  margin-bottom: 4px;
+}
+
+.nextgen-pyramid__tier p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191e18;
+}
+
+.nextgen-readout__telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nextgen-radar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 16px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f8f9f5 0%, #f1f3ec 100%);
+  box-shadow: 0 10px 28px -14px rgba(15, 20, 14, 0.1);
+}
+
+.nextgen-radar-card__title {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: #636c61;
+}
+
+.nextgen-radar-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+.nextgen-radar-svg__label {
+  fill: #4f574d;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nextgen-radar-svg__shape {
+  transition: all 420ms var(--ease-out);
+}
+
+.nextgen-spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 0;
+}
+
+.nextgen-spec-list dt {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #6e776c;
+  margin-bottom: 3px;
+}
+
+.nextgen-spec-list dd {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #191e18;
+  line-height: 1.38;
+}
+
+/* ---- Next-Gen Engineering & Benchmark Section ---- */
+
+.nextgen-engineering {
+  padding-block: clamp(88px, 11vw, 152px);
+  color: #f4f6f0;
+  background: #0a0d0a;
+}
+
+.nextgen-engineering__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(32px, 6vw, 92px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.nextgen-engineering__header .eyebrow {
+  grid-column: 1 / -1;
+  color: var(--acid);
+  margin-bottom: -16px;
+}
+
+.nextgen-engineering__header h2,
+.nextgen-platforms__intro h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(40px, 4.9vw, 80px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.nextgen-engineering__header > p:not(.eyebrow) {
+  margin: 0;
+  color: #a9b1a5;
+  font-size: 15.5px;
+  line-height: 1.62;
+}
+
+.nextgen-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(52px, 7vw, 88px);
+}
+
+.nextgen-tech-card {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nextgen-tech-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+}
+
+.nextgen-tech-card__meta span {
+  color: #8b9488;
+}
+
+.nextgen-tech-card__meta b {
+  padding: 4px 8px;
+  color: var(--ink);
+  background: var(--acid);
+}
+
+.nextgen-tech-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.nextgen-tech-card p {
+  margin: 0;
+  color: #acb4a8;
+  font-size: 13.5px;
+  line-height: 1.58;
+}
+
+.nextgen-compare {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nextgen-compare__title {
+  padding: 26px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nextgen-compare__title .eyebrow {
+  color: var(--acid);
+  margin-bottom: 8px;
+}
+
+.nextgen-compare__title h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.nextgen-compare__row {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.75fr) 1.1fr 1.15fr;
+  gap: 24px;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+  align-items: baseline;
+}
+
+.nextgen-compare__row:last-child {
+  border-bottom: 0;
+}
+
+.nextgen-compare__row--head {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8f988c;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nextgen-compare__row strong {
+  color: #fff;
+}
+
+.nextgen-compare__row span:nth-child(2) {
+  color: #8e968b;
+}
+
+.nextgen-compare__row span:nth-child(3) {
+  color: #e7f2d2;
+}
+
+.nextgen-platforms-section {
+  position: relative;
+  overflow: hidden;
+  background: #fbfbf9;
+  border-top: 1px solid var(--border);
+}
+
+.nextgen-platforms-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nextgen-platforms-section__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.34) 44%,
+      rgba(255, 255, 255, 0.06) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 255, 255, 0) 26%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(255, 255, 255, 0.42) 100%
+    );
+}
+
+.nextgen-platforms {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(82px, 10vw, 138px);
+}
+
+.nextgen-platforms__intro {
+  max-width: 760px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.nextgen-platforms__intro .eyebrow {
+  color: #4f5d4b;
+  margin-bottom: 14px;
+}
+
+.nextgen-platforms__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid rgba(19, 24, 18, 0.12);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  box-shadow: 0 24px 64px rgba(15, 20, 14, 0.05);
+}
+
+.nextgen-platform-item {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-right: 1px solid rgba(19, 24, 18, 0.11);
+  transition: background-color 240ms ease;
+}
+
+.nextgen-platform-item:hover {
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.nextgen-platform-item:last-child {
+  border-right: 0;
+}
+
+.nextgen-platform-item > span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: #5b6558;
+  margin-bottom: 12px;
+}
+
+.nextgen-platform-item h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: #131812;
+}
+
+.nextgen-platform-item p {
+  margin: 0 0 20px;
+  color: #454e43;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.nextgen-platform-item .text-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---- Shared Cross-Division Footer Portal ---- */
+
+.flavor-cross-portal {
+  padding-block: clamp(76px, 9vw, 128px);
+}
+
+.flavor-cross-portal--dark {
+  background: #120d0e;
+  color: #f4f1ea;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flavor-cross-portal--light {
+  background: #eceee7;
+  color: #151914;
+  border-top: 1px solid var(--border);
+}
+
+.flavor-cross-portal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.flavor-cross-portal__cta .eyebrow {
+  margin-bottom: 14px;
+  opacity: 0.7;
+}
+
+.flavor-cross-portal__cta h2 {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: clamp(36px, 4.2vw, 62px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.flavor-cross-portal__cta > p:not(.eyebrow) {
+  margin: 0 0 28px;
+  max-width: 520px;
+  opacity: 0.78;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.flavor-cross-portal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button--crimson {
+  background: #9a1926;
+  color: #fff;
+}
+
+.button--crimson:hover {
+  background: #b52030;
+}
+
+.button--ink-outline {
+  border-color: rgba(19, 24, 18, 0.28);
+  color: #151914;
+  background: transparent;
+}
+
+.button--ink-outline:hover {
+  border-color: #151914;
+  background: rgba(19, 24, 18, 0.05);
+}
+
+.portal-banner {
+  position: relative;
+  display: flex;
+  min-height: 340px;
+  align-items: flex-end;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  background: #0a0c0a;
+}
+
+.flavor-cross-portal--light .portal-banner {
+  border-color: rgba(19, 24, 18, 0.18);
+}
+
+.portal-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 780ms var(--ease-out);
+}
+
+.portal-banner:hover img {
+  transform: scale(1.04);
+}
+
+.portal-banner__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(6, 8, 6, 0.92) 0%,
+    rgba(6, 8, 6, 0.56) 55%,
+    rgba(6, 8, 6, 0.18) 100%
+  );
+}
+
+.portal-banner__shade--crimson {
+  background: linear-gradient(
+    0deg,
+    rgba(16, 7, 9, 0.94) 0%,
+    rgba(42, 10, 15, 0.56) 58%,
+    rgba(12, 6, 7, 0.2) 100%
+  );
+}
+
+.portal-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.portal-banner__content .eyebrow {
+  color: var(--acid);
+  margin-bottom: 10px;
+}
+
+.portal-banner__shade--crimson + .portal-banner__content .eyebrow {
+  color: #ee6a78;
+}
+
+.portal-banner__content h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.portal-banner__content p {
+  margin: 0 0 18px;
+  color: rgba(248, 249, 242, 0.8);
+  font-size: 13.5px;
+}
+
+.portal-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS — DESKTOP, SHORT LAPTOPS, TABLET & MOBILE
+   ========================================================================== */
+
+/* Short desktop / 1366×768 / 1280×720 laptops */
+@media (min-width: 921px) and (max-height: 820px) {
+  .tobacco-stage {
+    min-height: 620px;
+  }
+
+  .tobacco-stage__hud {
+    padding-top: 14px;
+    padding-bottom: 8px;
+  }
+
+  .tobacco-stage__headline {
+    padding: 12px 14px;
+  }
+
+  .tobacco-stage__headline h1 {
+    font-size: clamp(23px, 2.25vw, 34px);
+  }
+
+  .tobacco-stage__subcopy {
+    margin-top: 7px;
+    font-size: 11.5px;
+    line-height: 1.42;
+  }
+
+  .tobacco-pack-switch {
+    margin-top: 9px;
+  }
+
+  .tobacco-stage__hint {
+    margin-top: 8px;
+    padding: 4px 8px;
+  }
+
+  .tobacco-dossier {
+    max-height: calc(100dvh - 204px);
+    padding: 11px 13px;
+  }
+
+  .tobacco-dock-wrap {
+    padding-bottom: 10px;
+  }
+
+  .tobacco-dock__item {
+    padding: 7px 10px;
+  }
+
+  .nextgen-showcase {
+    padding-top: calc(var(--header-height) + 42px + 22px);
+  }
+
+  .nextgen-showcase__intro {
+    margin-bottom: 24px;
+  }
+}
+
+/* Narrow desktop & landscape tablet (921px – 1180px) */
+@media (max-width: 1180px) and (min-width: 921px) {
+  .tobacco-stage__headline {
+    width: min(262px, 25.5vw);
+    padding: 13px 14px;
+  }
+
+  .tobacco-stage__headline h1 {
+    font-size: clamp(23px, 2.3vw, 32px);
+  }
+
+  .tobacco-dossier {
+    width: min(226px, 22vw);
+    padding: 11px 12px;
+  }
+
+  .tobacco-dock__item {
+    padding: 8px 9px;
+  }
+
+  .tobacco-dock__item strong {
+    font-size: 11px;
+  }
+
+  .nextgen-gallery {
+    grid-template-columns: minmax(228px, 268px) minmax(0, 1fr);
+  }
+
+  .nextgen-selector__item {
+    padding: 14px 12px 14px 16px;
+  }
+
+  .nextgen-readout {
+    gap: 18px;
+    padding: 18px;
+  }
+}
+
+/* Tablet portrait & compact screens (<= 920px) */
+@media (max-width: 920px) {
+  .tobacco-stage {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding-top: calc(var(--header-height) + 42px + 18px);
+    padding-bottom: 28px;
+    gap: 14px;
+  }
+
+  .tobacco-stage__hud {
+    display: contents;
+  }
+
+  .tobacco-stage__headline {
+    order: 1;
+    width: min(calc(100% - 48px), var(--max-width, 1340px));
+    margin-inline: auto;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(
+      145deg,
+      rgba(36, 29, 25, 0.72) 0%,
+      rgba(24, 19, 17, 0.62) 100%
+    );
+    box-shadow:
+      0 20px 52px -12px rgba(10, 7, 6, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .tobacco-stage__headline h1 {
+    font-size: clamp(26px, 4.4vw, 38px);
+  }
+
+  .tobacco-pack-switch {
+    max-width: 390px;
+  }
+
+  .tobacco-stage__viewport {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(390px, 48svh, 520px);
+    overflow: hidden;
+    border: 0;
+  }
+
+  .tobacco-dock-wrap {
+    order: 3;
+    padding-bottom: 0;
+  }
+
+  .tobacco-dossier {
+    order: 4;
+    width: min(calc(100% - 48px), var(--max-width, 1340px));
+    max-height: none;
+    margin-inline: auto;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(
+      155deg,
+      rgba(36, 29, 25, 0.74) 0%,
+      rgba(22, 17, 15, 0.68) 100%
+    );
+  }
+
+  .tobacco-dossier__quicklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+  }
+
+  .tobacco-dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tobacco-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .tobacco-pillar-card {
+    border-right: 0;
+    border-bottom: 1px solid rgba(23, 21, 21, 0.16);
+    padding-inline: 0;
+  }
+
+  .tobacco-pillar-card:last-child {
+    border-bottom: 0;
+  }
+
+  .tobacco-coil-bench {
+    max-width: none;
+  }
+
+  .tobacco-coengineering-section__bg {
+    object-position: 82% bottom;
+    opacity: 0.85;
+  }
+
+  .tobacco-atlas__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Next-Gen Gallery: borderless compact horizontal 3-col selector above macro visual */
+  .nextgen-gallery {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+
+  .nextgen-selector {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+    border: 0;
+  }
+
+  .nextgen-selector__header {
+    grid-column: 1 / -1;
+    padding: 4px 6px 6px;
+  }
+
+  .nextgen-selector__item {
+    grid-template-columns: 20px 1fr;
+    padding: 10px 10px 10px 14px;
+    border: 0;
+    border-radius: 10px;
+  }
+
+  .nextgen-selector__item.is-active {
+    padding-left: 16px;
+  }
+
+  .nextgen-selector__arrow {
+    display: none;
+  }
+
+  .nextgen-selector__text strong {
+    font-size: 13px;
+  }
+
+  .nextgen-selector__text small {
+    font-size: 9.5px;
+  }
+
+  .nextgen-visual-frame__caption {
+    align-items: flex-start;
+  }
+
+  .nextgen-visual-frame__diff {
+    max-width: none;
+  }
+
+  .nextgen-tech-grid,
+  .nextgen-platforms__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nextgen-platform-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .nextgen-platform-item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(19, 24, 18, 0.11);
+  }
+
+  .nextgen-platforms-section__bg {
+    object-position: 78% center;
+    opacity: 0.85;
+  }
+
+  .flavor-cross-portal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile (<= 720px) */
+@media (max-width: 720px) {
+  .flavor-page .flavor-principles.flavor-principles--interactive {
+    grid-template-columns: 1fr;
+  }
+
+  .flavor-principles--interactive .flavor-principles__link {
+    height: auto;
+    min-height: 60px;
+    padding: 12px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flavor-principles--interactive .flavor-principles__link:last-child {
+    border-bottom: 0;
+  }
+
+  .flavor-subbar {
+    height: 38px;
+  }
+
+  .flavor-subbar__tabs {
+    gap: 12px;
+  }
+
+  .flavor-subbar__tabs a span {
+    display: none;
+  }
+
+  .flavor-subbar__inner {
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    gap: 8px;
+  }
+
+  .tobacco-stage {
+    padding-top: calc(var(--header-height) + 38px + 14px);
+  }
+
+  .tobacco-stage__headline,
+  .tobacco-dossier {
+    width: calc(100% - 32px);
+  }
+
+  .tobacco-stage__viewport {
+    height: clamp(335px, 45svh, 420px);
+  }
+
+  .tobacco-hotspot {
+    padding: 2px 6px;
+    font-size: 7.5px;
+  }
+
+  .tobacco-pack-switch {
+    max-width: none;
+  }
+
+  .tobacco-dossier__quicklist {
+    grid-template-columns: 1fr;
+  }
+
+  .tobacco-tech__header,
+  .tobacco-atlas__grid,
+  .nextgen-showcase__intro,
+  .nextgen-readout,
+  .nextgen-engineering__header,
+  .nextgen-tech-grid,
+  .nextgen-platforms__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .tobacco-coil-bench {
+    gap: 20px;
+  }
+
+  .tobacco-coil-bench__switch {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .tobacco-coil-bench__readout {
+    padding: 20px 18px;
+  }
+
+  .tobacco-coil-bench__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tobacco-coengineering-section__bg {
+    object-position: right bottom;
+    opacity: 0.72;
+  }
+
+  .tobacco-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tobacco-dock__item {
+    padding: 9px 10px;
+    border: 0;
+  }
+
+  /* Next-Gen Mobile Gallery */
+  .nextgen-showcase {
+    padding-top: calc(var(--header-height) + 38px + 24px);
+  }
+
+  .nextgen-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .nextgen-selector__header span:last-child {
+    display: none;
+  }
+
+  .nextgen-selector__item {
+    padding: 9px 9px 9px 12px;
+    border: 0;
+  }
+
+  .nextgen-selector__text strong {
+    font-size: 12px;
+  }
+
+  .nextgen-selector__text small {
+    display: none;
+  }
+
+  .nextgen-visual-frame {
+    aspect-ratio: 4 / 4.25;
+  }
+
+  .nextgen-visual-frame__topbar {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    gap: 8px;
+  }
+
+  .nextgen-visual-frame__tag {
+    padding: 5px 10px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    max-width: calc(100% - 118px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nextgen-visual-frame__nav button {
+    width: 26px;
+    height: 24px;
+  }
+
+  .nextgen-visual-frame__nav span {
+    padding-inline: 6px;
+    font-size: 8.5px;
+  }
+
+  /* Keep compact borderless semi-transparent frosted caption & DIFFERENTIATION intact on mobile */
+  .nextgen-visual-frame__caption {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    padding: 9px 11px;
+    gap: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(255, 255, 255, 0.42) 100%
+    );
+    box-shadow:
+      0 14px 36px rgba(15, 20, 14, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+  }
+
+  .nextgen-visual-frame__cn {
+    font-size: 8px;
+  }
+
+  .nextgen-visual-frame__caption h2 {
+    font-size: 16px;
+  }
+
+  .nextgen-visual-frame__tagline {
+    font-size: 10px;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .nextgen-visual-frame__diff {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+
+  .nextgen-readout {
+    padding: 18px 16px;
+    gap: 18px;
+  }
+
+  .nextgen-compare__title {
+    padding: 20px 18px;
+  }
+
+  .nextgen-compare__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 18px;
+  }
+
+  .nextgen-compare__row--head {
+    display: none;
+  }
+
+  .nextgen-platform-item {
+    border-right: 0;
+    border-bottom: 1px solid rgba(19, 24, 18, 0.11);
+    padding: 22px 20px;
+  }
+
+  .nextgen-platform-item:last-child {
+    border-bottom: 0;
+  }
+
+  .nextgen-platforms-section__bg {
+    object-position: right top;
+    opacity: 0.74;
+  }
+
+  .portal-banner {
+    min-height: 280px;
+    padding: 22px;
+  }
+}
+
+/* Compact mobile phones (<= 420px) */
+@media (max-width: 420px) {
+  .tobacco-pack-switch__btn {
+    padding: 6px 6px;
+    gap: 5px;
+  }
+
+  .tobacco-pack-switch__meta strong {
+    font-size: 10.5px;
+  }
+
+  .tobacco-pack-switch__meta small {
+    font-size: 7px;
+  }
+
+  .nextgen-visual-frame {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .nextgen-spec-list {
+    grid-template-columns: 1fr;
+  }
+}

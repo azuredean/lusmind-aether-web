@@ -198,9 +198,11 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: Home }, { default: Flavor }, { default: ProductPage }, { default: NotFound }, productModule, metaModule] = await Promise.all([
+  const [{ default: Home }, { default: Flavor }, { default: FlavorTobacco }, { default: FlavorNextGen }, { default: ProductPage }, { default: NotFound }, productModule, metaModule] = await Promise.all([
     vite.ssrLoadModule("/src/pages/Home.tsx"),
     vite.ssrLoadModule("/src/pages/Flavor.tsx"),
+    vite.ssrLoadModule("/src/pages/FlavorTobacco.tsx"),
+    vite.ssrLoadModule("/src/pages/FlavorNextGen.tsx"),
     vite.ssrLoadModule("/src/pages/ProductPage.tsx"),
     vite.ssrLoadModule("/src/pages/NotFound.tsx"),
     vite.ssrLoadModule("/src/lusmind/productScript.ts"),
@@ -216,6 +218,8 @@ try {
 
     if (routePath === "/") markup = renderComponent(Home, routePath);
     else if (routePath === "/flavor") markup = renderComponent(Flavor, routePath);
+    else if (routePath === "/flavor/tobacco") markup = renderComponent(FlavorTobacco, routePath);
+    else if (routePath === "/flavor/next-gen") markup = renderComponent(FlavorNextGen, routePath);
     else {
       const productId = routePath.split("/").at(-1);
       markup = renderProductPage(ProductPage, routePath);

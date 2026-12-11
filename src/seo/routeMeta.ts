@@ -36,6 +36,18 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     "/flavor",
     "/assets/flavor/flavor-atlas-1672.webp",
   ),
+  "/flavor/tobacco": indexable(
+    "Tobacco Flavors — Royal Classic & Royal Slim 3D Leaf Studio | LusMind",
+    "Interactive 3D Royal Classic and Royal Slim tobacco flavor system: explore flue-cured Virginia, fire-cured Kentucky, sun-cured Oriental, aged Burley, Maduro and barrel Perique extraction engineering.",
+    "/flavor/tobacco",
+    "/assets/products/royal-classic.webp",
+  ),
+  "/flavor/next-gen": indexable(
+    "Next-Generation Vape Flavors — Botanical & Molecular Studio | LusMind",
+    "Discover LusMind next-generation vape flavors engineered beyond commodity sweetness: yuzu hinoki, white peony osmanthus, roasted oolong fig, salted bergamot vetiver and clean-mesh formulation chemistry.",
+    "/flavor/next-gen",
+    "/assets/flavor/nextgen/yuzu-hinoki.jpg",
+  ),
   "/products/royal-heat": indexable(
     "Royal Heat Series — Royal Slim & Royal Classic | LusMind",
     "Royal Heat is a two-product LusMind series: Royal Slim and Royal Classic. Compare both cigarette-format product platforms for qualified trade partners.",
