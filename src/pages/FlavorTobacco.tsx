@@ -48,7 +48,7 @@ const COIL_PROFILES = {
 export default function FlavorTobacco() {
   const allReady = useStylesheet("/styles.css");
 
-  const [packModel, setPackModel] = useState<RoyalPackModelId>("royal-classic");
+  const [packModel, setPackModel] = useState<RoyalPackModelId>("royal-slim");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [clientMounted, setClientMounted] = useState(false);
   const [coilMode, setCoilMode] = useState<"1.5" | "1.0">("1.5");
@@ -62,19 +62,7 @@ export default function FlavorTobacco() {
   useFlavorRevealObserver(allReady);
 
   const activePlatform = ROYAL_PACK_PLATFORMS[packModel];
-  const isSlim = packModel === "royal-slim";
-
-  const activeFlavor = selectedId
-    ? TOBACCO_ARCHETYPES.find((item) => item.id === selectedId) ?? null
-    : null;
-
   const activeCoil = COIL_PROFILES[coilMode];
-  const stageAccent =
-    activeFlavor?.leafVisual.accentCss ?? (isSlim ? "#d4a652" : "#c93545");
-  const activeCoilShort = activeFlavor
-    ? activeFlavor.calibration.recommendedCoil.match(/\d\.\d\s*Ω/)?.[0] ??
-      "1.5 Ω"
-    : null;
 
   const handleJumpAndSelect = (id: string) => {
     setSelectedId(id);
@@ -99,221 +87,17 @@ export default function FlavorTobacco() {
         {/* ================================================================
             INTERACTIVE 3D ROYAL CLASSIC & ROYAL SLIM STAGE
            ================================================================ */}
-        <section
-          ref={stageSectionRef}
-          className={`tobacco-stage${isSlim ? " is-slim" : ""}`}
-          aria-labelledby="tobacco-hero-title"
-          style={
-            {
-              "--tobacco-accent": stageAccent,
-            } as React.CSSProperties
-          }
-        >
-          <div className="tobacco-stage__viewport">
-            {clientMounted ? (
-              <Suspense
-                fallback={
-                  <div className="tobacco-stage__loading" aria-hidden="true">
-                    <span>Initializing 3D Botanical Optics…</span>
-                  </div>
-                }
-              >
-                <TobaccoPackScene
-                  packModel={packModel}
-                  selectedId={selectedId}
-                  onSelectFlavor={setSelectedId}
-                />
-              </Suspense>
-            ) : null}
-          </div>
-
-          <div className="tobacco-stage__hud page-width">
-            <div className="tobacco-stage__headline">
-              <p className="eyebrow tobacco-stage__eyebrow">
-                <span>01 / TOBACCO FLAVORS</span> ·{" "}
-                {activePlatform.name.toUpperCase()} {activePlatform.code}
-              </p>
-              <h1 id="tobacco-hero-title">
-                Tobacco, reconstructed from the leaf.
-              </h1>
-              <p className="tobacco-stage__subcopy">
-                Click any stick inside the opened{" "}
-                <strong>{activePlatform.name}</strong> pack to extract it and
-                unfurl its cured leaf origin in optical depth of field.
-              </p>
-
-              <div
-                className="tobacco-pack-switch"
-                role="group"
-                aria-label="Switch 3D Royal pack model"
-              >
-                {(["royal-classic", "royal-slim"] as const).map((modelId) => {
-                  const meta = ROYAL_PACK_PLATFORMS[modelId];
-                  const active = packModel === modelId;
-                  return (
-                    <button
-                      key={modelId}
-                      type="button"
-                      aria-pressed={active}
-                      className={`tobacco-pack-switch__btn tobacco-pack-switch__btn--${
-                        modelId === "royal-slim" ? "slim" : "classic"
-                      }${active ? " is-active" : ""}`}
-                      onClick={() => setPackModel(modelId)}
-                    >
-                      <span className="tobacco-pack-switch__code">
-                        {meta.code}
-                      </span>
-                      <span className="tobacco-pack-switch__meta">
-                        <strong>{meta.name}</strong>
-                        <small>
-                          {meta.reservoir} · {meta.battery}
-                        </small>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="tobacco-stage__hint" aria-live="polite">
-                <span className="tobacco-stage__pulse" aria-hidden="true" />
-                {activeFlavor ? (
-                  <span>
-                    Active:{" "}
-                    <strong>
-                      {activeFlavor.code} · {activeFlavor.name}
-                    </strong>
-                  </span>
-                ) : (
-                  <span>Click a stick or drag to rotate pack</span>
-                )}
-              </div>
-            </div>
-
-            <aside
-              className={`tobacco-dossier${activeFlavor ? " is-populated" : ""}`}
-              aria-label="Selected tobacco cultivar specification"
-            >
-              {activeFlavor ? (
-                <div key={activeFlavor.id} className="tobacco-dossier__body">
-                  <div className="tobacco-dossier__top">
-                    <span className="tobacco-dossier__badge">
-                      {activeFlavor.code} ·{" "}
-                      {activeFlavor.curingBadge.split(" · ")[0]}
-                    </span>
-                    <button
-                      type="button"
-                      className="tobacco-dossier__reset"
-                      onClick={() => setSelectedId(null)}
-                    >
-                      Reset ×
-                    </button>
-                  </div>
-
-                  <h2 className="tobacco-dossier__title">
-                    {activeFlavor.name}
-                  </h2>
-                  <p className="tobacco-dossier__headline">
-                    {activeFlavor.headline}
-                  </p>
-
-                  <ul
-                    className="tobacco-dossier__tags"
-                    aria-label="Key tasting notes"
-                  >
-                    {activeFlavor.quickNotes.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
-
-                  <div
-                    className="tobacco-dossier__bars"
-                    aria-label="Sensory profile"
-                  >
-                    {(
-                      [
-                        ["Body", activeFlavor.metrics.roastBody],
-                        ["Smoke", activeFlavor.metrics.woodSmoke],
-                        ["Spice", activeFlavor.metrics.aromaticSpice],
-                      ] as const
-                    ).map(([label, val]) => (
-                      <div key={label} className="tobacco-bar">
-                        <div className="tobacco-bar__meta">
-                          <span>{label}</span>
-                          <b>{val}</b>
-                        </div>
-                        <div className="tobacco-bar__track">
-                          <span style={{ width: `${val}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="tobacco-dossier__foot">
-                    <span>{activeCoilShort}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{activeFlavor.calibration.thermalWindow}</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="tobacco-dossier__idle">
-                  <p className="eyebrow">06 Leaf Origins</p>
-                  <ul className="tobacco-dossier__quicklist">
-                    {TOBACCO_ARCHETYPES.map((item) => (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedId(item.id)}
-                        >
-                          <span
-                            className="tobacco-dot"
-                            style={{ background: item.leafVisual.accentCss }}
-                          />
-                          <b>{item.code}</b>
-                          <strong>{item.name}</strong>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </aside>
-          </div>
-
-          <div className="tobacco-dock-wrap">
-            <div className="page-width">
-              <div
-                className="tobacco-dock"
-                role="tablist"
-                aria-label="Tobacco leaf cultivars"
-              >
-                {TOBACCO_ARCHETYPES.map((item) => {
-                  const active = selectedId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      className={`tobacco-dock__item${
-                        active ? " is-active" : ""
-                      }`}
-                      onClick={() => setSelectedId(active ? null : item.id)}
-                    >
-                      <span className="tobacco-dock__head">
-                        <i
-                          style={{ background: item.leafVisual.accentCss }}
-                          aria-hidden="true"
-                        />
-                        <b>{item.code}</b>
-                      </span>
-                      <strong>{item.name}</strong>
-                      <small>{item.curingBadge}</small>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+        <section ref={stageSectionRef} aria-label="Royal series tobacco flavors">
+          {clientMounted ? (
+            <Suspense fallback={<div className="tobacco-stage__loading" style={{minHeight:"100svh"}}>Royal Series</div>}>
+              <TobaccoPackScene
+                packModel={packModel}
+                selectedId={selectedId}
+                onSelectFlavor={setSelectedId}
+                onModelChange={setPackModel}
+              />
+            </Suspense>
+          ) : <h1 className="sr-only">Royal Series Tobacco Flavors</h1>}
         </section>
 
         {/* ================================================================
