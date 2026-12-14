@@ -870,25 +870,48 @@ export function initProduct(productId: string): () => void {
 
   mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMobileMenu(false)));
 
-  const productsMenu = document.querySelector(".nav-products");
+  const productsMenu = document.querySelector("[data-products-menu]");
   const productsButton = document.querySelector("[data-products-toggle]");
+  const flavorMenu = document.querySelector("[data-flavor-menu]");
+  const flavorButton = document.querySelector("[data-flavor-toggle]");
 
   function setProductsMenu(open) {
+    if (open) setFlavorMenu(false);
     productsMenu?.classList.toggle("is-open", open);
     productsButton?.setAttribute("aria-expanded", String(open));
+  }
+
+  function setFlavorMenu(open) {
+    if (open) setProductsMenu(false);
+    flavorMenu?.classList.toggle("is-open", open);
+    flavorButton?.setAttribute("aria-expanded", String(open));
   }
 
   productsButton?.addEventListener("click", () => {
     setProductsMenu(productsButton.getAttribute("aria-expanded") !== "true");
   });
 
+  flavorButton?.addEventListener("click", () => {
+    setFlavorMenu(flavorButton.getAttribute("aria-expanded") !== "true");
+  });
+
+  productsMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setProductsMenu(false));
+  });
+
+  flavorMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setFlavorMenu(false));
+  });
+
   document.addEventListener("click", (event) => {
     if (productsMenu && !productsMenu.contains(event.target)) setProductsMenu(false);
+    if (flavorMenu && !flavorMenu.contains(event.target)) setFlavorMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     setProductsMenu(false);
+    setFlavorMenu(false);
     setMobileMenu(false);
   });
 

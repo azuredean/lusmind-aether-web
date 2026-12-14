@@ -206,6 +206,8 @@ export function initHome(): () => void {
   const scrollProgress = document.querySelector(".scroll-progress span");
   const productsToggle = document.querySelector("[data-products-toggle]");
   const productDropdown = document.querySelector("#product-dropdown");
+  const flavorToggle = document.querySelector("[data-flavor-toggle]");
+  const flavorDropdown = document.querySelector("#flavor-dropdown");
 
   let currentProduct = "pulse";
   let currentVariant = null;
@@ -267,7 +269,10 @@ export function initHome(): () => void {
   /** Below-the-fold imagery and section backdrops load only as they approach. */
   function initDeferredMedia() {
     const images = [...document.querySelectorAll("img[data-src]")].filter(
-      (image) => !image.closest(".hero__slideshow") && !image.closest("#product-dropdown")
+      (image) =>
+        !image.closest(".hero__slideshow") &&
+        !image.closest("#product-dropdown") &&
+        !image.closest("#flavor-dropdown")
     );
     observeOnce(images, hydrateImage);
 
@@ -379,7 +384,10 @@ export function initHome(): () => void {
   }
 
   function setMenu(open) {
-    if (open) setProductsMenu(false);
+    if (open) {
+      setProductsMenu(false);
+      setFlavorMenu(false);
+    }
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     mobileMenu.setAttribute("aria-hidden", String(!open));
@@ -391,10 +399,20 @@ export function initHome(): () => void {
 
   function setProductsMenu(open) {
     if (!productsToggle || !productDropdown) return;
+    if (open) setFlavorMenu(false);
     productsToggle.setAttribute("aria-expanded", String(open));
     productDropdown.setAttribute("aria-hidden", String(!open));
     productDropdown.classList.toggle("is-open", open);
     if (open) hydrateWithin(productDropdown);
+  }
+
+  function setFlavorMenu(open) {
+    if (!flavorToggle || !flavorDropdown) return;
+    if (open) setProductsMenu(false);
+    flavorToggle.setAttribute("aria-expanded", String(open));
+    flavorDropdown.setAttribute("aria-hidden", String(!open));
+    flavorDropdown.classList.toggle("is-open", open);
+    if (open) hydrateWithin(flavorDropdown);
   }
 
   function setSearch(open) {
@@ -402,6 +420,7 @@ export function initHome(): () => void {
     if (open) {
       setMenu(false);
       setProductsMenu(false);
+      setFlavorMenu(false);
     }
     searchToggle.setAttribute("aria-expanded", String(open));
     siteSearch.setAttribute("aria-hidden", String(!open));
@@ -456,14 +475,33 @@ export function initHome(): () => void {
       link.addEventListener("click", () => setProductsMenu(false));
     });
 
+    flavorToggle?.addEventListener("click", () => {
+      setFlavorMenu(flavorToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    flavorDropdown?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setFlavorMenu(false));
+    });
+
     document.addEventListener("pointerdown", (event) => {
-      if (productsToggle?.getAttribute("aria-expanded") !== "true") return;
-      if (!event.target.closest(".nav-products")) setProductsMenu(false);
+      if (
+        productsToggle?.getAttribute("aria-expanded") === "true" &&
+        !event.target.closest(".nav-products:not(.nav-flavor)")
+      ) {
+        setProductsMenu(false);
+      }
+      if (
+        flavorToggle?.getAttribute("aria-expanded") === "true" &&
+        !event.target.closest(".nav-flavor")
+      ) {
+        setFlavorMenu(false);
+      }
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") setMenu(false);
       if (event.key === "Escape") setProductsMenu(false);
+      if (event.key === "Escape") setFlavorMenu(false);
       if (event.key === "Escape") setSearch(false);
     });
 

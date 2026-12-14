@@ -156,17 +156,20 @@ export function FlavorHeader({
 }) {
   const headerRef = useRef<HTMLElement>(null);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [flavorOpen, setFlavorOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) {
         setProductsOpen(false);
+        setFlavorOpen(false);
       }
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setProductsOpen(false);
+        setFlavorOpen(false);
         setMenuOpen(false);
       }
     };
@@ -194,6 +197,7 @@ export function FlavorHeader({
 
   const closeNavigation = () => {
     setProductsOpen(false);
+    setFlavorOpen(false);
     setMenuOpen(false);
   };
 
@@ -221,7 +225,10 @@ export function FlavorHeader({
               type="button"
               aria-expanded={productsOpen}
               aria-controls="flavor-product-dropdown"
-              onClick={() => setProductsOpen((open) => !open)}
+              onClick={() => {
+                setFlavorOpen(false);
+                setProductsOpen((open) => !open);
+              }}
             >
               Products <span aria-hidden="true">+</span>
             </button>
@@ -265,13 +272,77 @@ export function FlavorHeader({
               </Link>
             </div>
           </div>
-          <Link
-            className="is-active"
-            aria-current={activeRoute === "overview" ? "page" : undefined}
-            to="/flavor"
-          >
-            Flavor
-          </Link>
+          <div className="nav-products nav-flavor">
+            <button
+              className="nav-products__trigger is-active"
+              type="button"
+              aria-expanded={flavorOpen}
+              aria-controls="flavor-divisions-dropdown"
+              onClick={() => {
+                setProductsOpen(false);
+                setFlavorOpen((open) => !open);
+              }}
+            >
+              Flavor <span aria-hidden="true">+</span>
+            </button>
+            <div
+              className={`product-dropdown product-dropdown--flavor${flavorOpen ? " is-open" : ""}`}
+              id="flavor-divisions-dropdown"
+              aria-hidden={!flavorOpen}
+            >
+              <p className="product-dropdown__label">
+                Flavor architecture / 02 divisions
+              </p>
+              <div className="product-dropdown__grid">
+                <Link
+                  to="/flavor/tobacco"
+                  aria-current={activeRoute === "tobacco" ? "page" : undefined}
+                  onClick={closeNavigation}
+                >
+                  <img
+                    src="/assets/royal-studio/royal-classic.webp"
+                    alt=""
+                    width="144"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>
+                    <strong>Tobacco Flavors</strong>
+                    <small>Royal Classic &amp; Slim · 3D leaf system</small>
+                  </span>
+                  <b>01</b>
+                </Link>
+                <Link
+                  to="/flavor/next-gen"
+                  aria-current={activeRoute === "next-gen" ? "page" : undefined}
+                  onClick={closeNavigation}
+                >
+                  <img
+                    src="/assets/flavor/nextgen/oolong-fig.jpg"
+                    alt=""
+                    width="144"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>
+                    <strong>Next-Generation Vape Flavors</strong>
+                    <small>Botanical &amp; molecular aroma studio</small>
+                  </span>
+                  <b>02</b>
+                </Link>
+              </div>
+              <Link
+                className="product-dropdown__all"
+                to="/flavor"
+                aria-current={activeRoute === "overview" ? "page" : undefined}
+                onClick={closeNavigation}
+              >
+                Explore Flavor System <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
           <Link to="/#technology">Technology</Link>
           <Link to="/#wholesale">Wholesale</Link>
           <Link to="/#company">Company</Link>

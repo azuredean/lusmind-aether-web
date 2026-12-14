@@ -290,6 +290,10 @@ img {
   transition: opacity 180ms ease, transform 250ms var(--ease), visibility 0s linear 250ms;
 }
 
+.product-dropdown--flavor {
+  width: min(460px, 82vw);
+}
+
 .nav-products:hover .product-dropdown,
 .nav-products:focus-within .product-dropdown,
 .nav-products.is-open .product-dropdown {

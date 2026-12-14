@@ -61,7 +61,19 @@ export const homeMarkup = String.raw`
               <a class="product-dropdown__all" href="#collection">Compare all platforms <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <a href="/flavor">Flavor</a>
+          <div class="nav-products nav-flavor">
+            <button class="nav-products__trigger" type="button" aria-expanded="false" aria-controls="flavor-dropdown" data-flavor-toggle>
+              Flavor <span aria-hidden="true">+</span>
+            </button>
+            <div class="product-dropdown product-dropdown--flavor" id="flavor-dropdown" aria-hidden="true">
+              <p class="product-dropdown__label">Flavor architecture / 02 divisions</p>
+              <div class="product-dropdown__grid">
+                <a href="/flavor/tobacco"><img data-src="/assets/royal-studio/royal-classic.webp" alt="" width="1200" height="900" loading="lazy" decoding="async" /><span><strong>Tobacco Flavors</strong><small>Royal Classic &amp; Slim · 3D leaf system</small></span><b>01</b></a>
+                <a href="/flavor/next-gen"><img data-src="/assets/flavor/nextgen/oolong-fig.jpg" alt="" width="1344" height="768" loading="lazy" decoding="async" /><span><strong>Next-Generation Vape Flavors</strong><small>Botanical &amp; molecular aroma studio</small></span><b>02</b></a>
+              </div>
+              <a class="product-dropdown__all" href="/flavor">Explore Flavor System <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
           <a href="#technology">Technology</a>
           <a href="#wholesale">Wholesale</a>
           <a href="#company">Company</a>
@@ -96,6 +108,8 @@ export const homeMarkup = String.raw`
             <a href="/products/core-20" data-search-terms="core 20 heat not burn hnb tobacco device"><strong>Core 20</strong><span>Heat-not-burn</span><b>↗</b></a>
             <a href="/products/ai-pulse" data-search-terms="ai pulse smart disposable display vape"><strong>AI Pulse</strong><span>Smart disposable</span><b>↗</b></a>
             <a href="/products/e-liquid" data-search-terms="e liquid eliquid flavor flavours juice 24 us middle east"><strong>E-Liquid</strong><span>24-flavor platform</span><b>↗</b></a>
+            <a href="/flavor/tobacco" data-search-terms="tobacco flavors leaf virginia kentucky oriental burley maduro perique royal classic slim"><strong>Tobacco Flavors</strong><span>3D leaf architecture</span><b>↗</b></a>
+            <a href="/flavor/next-gen" data-search-terms="next generation vape flavors botanical molecular yuzu hinoki tea oolong fig bergamot cardamom"><strong>Next-Generation Vape Flavors</strong><span>Botanical &amp; molecular studio</span><b>↗</b></a>
             <p class="site-search__empty" data-search-empty hidden>No matching products found.</p>
           </div>
         </div>
@@ -114,8 +128,13 @@ export const homeMarkup = String.raw`
           <a href="/products/ai-pulse"><span>05</span><strong>AI Pulse</strong><small>Smart disposable</small></a>
           <a href="/products/e-liquid"><span>06</span><strong>E-Liquid</strong><small>24 flavors</small></a>
         </div>
+        <p class="mobile-menu__label">Flavor Divisions</p>
+        <div class="mobile-products">
+          <a href="/flavor/tobacco"><span>01</span><strong>Tobacco Flavors</strong><small>3D leaf system</small></a>
+          <a href="/flavor/next-gen"><span>02</span><strong>Next-Gen Vape Flavors</strong><small>Botanical studio</small></a>
+        </div>
         <div class="mobile-menu__sections">
-          <a href="#collection">Collection</a><a href="/flavor">Flavor</a><a href="#technology">Technology</a><a href="#wholesale">Wholesale</a><a href="#company">Company</a>
+          <a href="#collection">Collection</a><a href="/flavor">Flavor System</a><a href="#technology">Technology</a><a href="#wholesale">Wholesale</a><a href="#company">Company</a>
         </div>
         <button class="button button--acid" type="button" data-inquiry>Start an inquiry</button>
         <p class="mobile-menu__note">Available for qualified distributors, wholesalers and private-label partners.</p>

@@ -22,7 +22,7 @@ export const productShellMarkup = String.raw`
       <a class="brand" href="/" aria-label="Lusmind home"><img src="/assets/brand/lusmind-logo-720.webp" alt="Lusmind" width="260" height="57" /></a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <div class="nav-products">
+        <div class="nav-products" data-products-menu>
           <button type="button" aria-expanded="false" aria-controls="product-dropdown" data-products-toggle>Products <span aria-hidden="true">⌄</span></button>
           <div class="product-dropdown" id="product-dropdown">
             <p class="product-dropdown__group">Royal Heat series</p>
@@ -36,7 +36,15 @@ export const productShellMarkup = String.raw`
             <a href="/products/e-liquid" data-product-link="e-liquid"><small>06</small><span>E-Liquid</span><i>24 flavors</i></a>
           </div>
         </div>
-        <a href="/flavor">Flavor</a>
+        <div class="nav-products nav-flavor" data-flavor-menu>
+          <button type="button" aria-expanded="false" aria-controls="flavor-dropdown" data-flavor-toggle>Flavor <span aria-hidden="true">⌄</span></button>
+          <div class="product-dropdown product-dropdown--flavor" id="flavor-dropdown">
+            <p class="product-dropdown__group">Flavor architecture</p>
+            <a href="/flavor/tobacco"><small>01</small><span>Tobacco Flavors</span><i>Royal 3D leaf system</i></a>
+            <a href="/flavor/next-gen"><small>02</small><span>Next-Generation Vape Flavors</span><i>Botanical &amp; molecular</i></a>
+            <a href="/flavor"><small>FL</small><span>Flavor System Overview</span><i>All divisions →</i></a>
+          </div>
+        </div>
         <a href="/#technology">Technology</a>
         <a href="/#wholesale">Wholesale</a>
         <a href="/#company">Company</a>
@@ -49,6 +57,8 @@ export const productShellMarkup = String.raw`
       <p class="eyebrow">Lusmind collection / 06 platforms · 07 products</p>
       <a class="mobile-menu__home" href="/"><span>00</span>Home<i>↗</i></a>
       <a class="mobile-menu__home" href="/flavor"><span>FL</span>Flavor system<i>↗</i></a>
+      <a class="mobile-menu__product" href="/flavor/tobacco"><span>F1</span>Tobacco Flavors<i>↗</i></a>
+      <a class="mobile-menu__product" href="/flavor/next-gen"><span>F2</span>Next-Gen Vape Flavors<i>↗</i></a>
       <p class="mobile-menu__group">Royal Heat series</p>
       <a class="mobile-menu__product" href="/products/royal-slim" data-product-link="royal-slim"><span>01A</span>Royal Slim<i>↗</i></a>
       <a class="mobile-menu__product" href="/products/royal-classic" data-product-link="royal-classic"><span>01B</span>Royal Classic<i>↗</i></a>
