@@ -1,3 +1,5 @@
+@import "./navigation.css";
+
 @font-face {
   font-family: "Syne";
   src: url("/assets/fonts/syne-600.woff2") format("woff2");
@@ -227,113 +229,6 @@ img {
 .brand img {
   width: clamp(126px, 10vw, 172px);
   height: auto;
-}
-
-.desktop-nav {
-  display: flex;
-  align-items: stretch;
-  gap: 1.8rem;
-  height: var(--header);
-}
-
-.desktop-nav > a,
-.nav-products > button {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  color: rgba(247, 248, 242, 0.72);
-  background: none;
-  font: 600 0.73rem/1 var(--body);
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: color 180ms ease;
-}
-
-.desktop-nav > a:hover,
-.desktop-nav > a[aria-current="page"],
-.nav-products > button:hover,
-.nav-products > button[aria-expanded="true"] {
-  color: var(--accent);
-}
-
-.nav-products {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-}
-
-.nav-products > button {
-  gap: 0.45rem;
-}
-
-.nav-products > button span {
-  transition: transform 200ms ease;
-}
-
-.nav-products > button[aria-expanded="true"] span {
-  transform: rotate(180deg);
-}
-
-.product-dropdown {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  width: min(520px, 82vw);
-  padding: 0.7rem;
-  border: 1px solid var(--line);
-  background: rgba(8, 11, 9, 0.97);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -8px);
-  transition: opacity 180ms ease, transform 250ms var(--ease), visibility 0s linear 250ms;
-}
-
-.product-dropdown--flavor {
-  width: min(460px, 82vw);
-}
-
-.nav-products:hover .product-dropdown,
-.nav-products:focus-within .product-dropdown,
-.nav-products.is-open .product-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition: opacity 180ms ease, transform 250ms var(--ease), visibility 0s;
-}
-
-.product-dropdown a {
-  display: grid;
-  grid-template-columns: 32px 1fr auto;
-  align-items: center;
-  gap: 0.8rem;
-  min-height: 49px;
-  padding-inline: 0.8rem;
-  border-bottom: 1px solid rgba(247, 248, 242, 0.09);
-  color: rgba(247, 248, 242, 0.77);
-  font-size: 0.82rem;
-  transition: color 160ms ease, background 160ms ease;
-}
-
-.product-dropdown a:last-child {
-  border-bottom: 0;
-}
-
-.product-dropdown a:hover,
-.product-dropdown a[aria-current="page"] {
-  color: var(--white);
-  background: rgba(var(--accent-rgb), 0.09);
-}
-
-.product-dropdown small {
-  color: var(--muted);
-  font: 400 0.64rem/1 var(--mono);
-}
-
-.product-dropdown i {
-  color: var(--accent);
-  font-style: normal;
 }
 
 .header-inquiry {

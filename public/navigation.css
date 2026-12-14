@@ -1,0 +1,196 @@
+/* Shared homepage dropdown presentation across every page family. */
+:root {
+  --nav-accent: #c7ff19;
+  --nav-border: rgba(255, 255, 255, 0.15);
+  --nav-background: #060907;
+  --nav-label: #747b72;
+  --nav-muted: #777e75;
+  --nav-image-background: #f5f4f0;
+  --nav-shadow: rgba(0, 0, 0, 0.46);
+  --nav-hover: rgba(255, 255, 255, 0.03);
+  --nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 48px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.desktop-nav > a,
+.nav-products__trigger {
+  position: relative;
+  border: 0;
+  padding-block: 8px;
+  color: var(--white);
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.desktop-nav > a::after,
+.nav-products__trigger::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  background: var(--nav-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms var(--nav-ease);
+}
+
+.desktop-nav > a:hover::after,
+.desktop-nav > a.is-active::after,
+.nav-products__trigger:hover::after,
+.nav-products__trigger.is-active::after,
+.nav-products__trigger[aria-expanded="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-products {
+  position: relative;
+}
+
+.nav-products__trigger span {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--nav-accent);
+  transition: transform 240ms var(--nav-ease);
+}
+
+.nav-products__trigger[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+
+.product-dropdown {
+  visibility: hidden;
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  width: min(760px, 78vw);
+  border: 1px solid var(--nav-border);
+  padding: 24px;
+  background: var(--nav-background);
+  box-shadow: 0 34px 90px var(--nav-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -10px);
+  transition: opacity 180ms ease, transform 260ms var(--nav-ease);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.product-dropdown.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.product-dropdown__label {
+  margin: 0 0 16px;
+  color: var(--nav-label);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.product-dropdown__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--nav-border);
+}
+
+.product-dropdown__grid > a {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 74px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--nav-border);
+  padding: 10px 12px 10px 0;
+  transition: color 180ms ease, background-color 180ms ease, padding 220ms var(--nav-ease);
+}
+
+.product-dropdown__grid > a:nth-child(even) {
+  border-left: 1px solid var(--nav-border);
+  padding-left: 12px;
+}
+
+.product-dropdown__grid > a:hover,
+.product-dropdown__grid > a[aria-current="page"] {
+  padding-right: 6px;
+  color: var(--nav-accent);
+  background: var(--nav-hover);
+}
+
+.product-dropdown--flavor {
+  width: min(720px, 78vw);
+}
+
+.product-dropdown--flavor .product-dropdown__grid > a {
+  padding-block: 14px;
+}
+
+.product-dropdown--flavor .product-dropdown__grid img {
+  background: var(--nav-image-background);
+}
+
+.product-dropdown__grid img {
+  width: 74px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.product-dropdown__grid span,
+.product-dropdown__grid strong,
+.product-dropdown__grid small {
+  display: block;
+}
+
+.product-dropdown__grid strong {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.product-dropdown__grid small,
+.product-dropdown__grid b {
+  color: var(--nav-muted);
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-dropdown__all {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  color: var(--nav-accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 861px) and (max-width: 1120px) {
+  .site-header .product-dropdown {
+    position: fixed;
+    top: calc(var(--header-height, var(--header)) - 1px);
+    left: 50%;
+    width: min(900px, 92vw);
+  }
+}

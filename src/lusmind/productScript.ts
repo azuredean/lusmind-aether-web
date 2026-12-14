@@ -877,13 +877,15 @@ export function initProduct(productId: string): () => void {
 
   function setProductsMenu(open) {
     if (open) setFlavorMenu(false);
-    productsMenu?.classList.toggle("is-open", open);
+    productsMenu?.querySelector(".product-dropdown")?.classList.toggle("is-open", open);
+    productsMenu?.querySelector(".product-dropdown")?.setAttribute("aria-hidden", String(!open));
     productsButton?.setAttribute("aria-expanded", String(open));
   }
 
   function setFlavorMenu(open) {
     if (open) setProductsMenu(false);
-    flavorMenu?.classList.toggle("is-open", open);
+    flavorMenu?.querySelector(".product-dropdown")?.classList.toggle("is-open", open);
+    flavorMenu?.querySelector(".product-dropdown")?.setAttribute("aria-hidden", String(!open));
     flavorButton?.setAttribute("aria-expanded", String(open));
   }
 
