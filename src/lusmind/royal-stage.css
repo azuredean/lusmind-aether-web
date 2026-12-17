@@ -129,9 +129,7 @@
   pointer-events: auto;
 }
 .rs .rs-kicker,
-.rs-note small,
-.rs-metrics,
-.rs-flavors span {
+.rs-note small {
   font:
     500 11px/1.5 Arial,
     sans-serif;
@@ -209,8 +207,7 @@
   line-height: 1.55;
   color: #f9f1e3cf;
 }
-.rs-note small,
-.rs-metrics {
+.rs-note small {
   display: block;
   margin-top: 11px;
   letter-spacing: 0.09em;
@@ -234,15 +231,6 @@
   height: 32px;
   color: var(--gold);
 }
-.rs-metrics {
-  display: flex;
-  gap: 16px;
-  text-transform: uppercase;
-  font-size: 10px;
-}
-.rs-metrics b {
-  color: var(--milk);
-}
 .rs-tools {
   position: absolute;
   left: 65%;
@@ -253,16 +241,13 @@
   align-items: center;
   white-space: nowrap;
 }
-.rs-tools button,
-.rs-drag {
+.rs-tools button {
   display: inline-flex;
   gap: 9px;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   color: #fff9eddb;
-}
-.rs-tools button {
   height: 42px;
   min-width: 42px;
   border-radius: 24px;
@@ -271,10 +256,6 @@
 }
 .rs-tools button:first-of-type {
   padding: 0 18px;
-}
-.rs-drag {
-  margin-right: 16px;
-  color: #f9eee0b0;
 }
 .rs-tools button:hover,
 .rs-tools button[aria-pressed="true"] {
@@ -293,8 +274,6 @@
 .rs-flavors button {
   display: flex;
   align-items: flex-start;
-  flex-direction: column;
-  gap: 8px;
   border-top: 1px solid #fff7ed47;
   padding: 14px 0 5px;
   font-size: clamp(12px, 1.01vw, 19px);
@@ -302,10 +281,6 @@
   color: #fff8eab8;
   text-align: left;
   line-height: 1.22;
-}
-.rs-flavors span {
-  font-size: 10px;
-  letter-spacing: 0.14em;
 }
 .rs-flavors button:is(:hover, [aria-pressed="true"]),
 .rs-models button:hover {
@@ -329,7 +304,7 @@
     bottom: 19%;
   }
   .rs-flavors button {
-    min-height: 71px;
+    min-height: 48px;
   }
 }
 @media (max-width: 819px) {
@@ -382,8 +357,7 @@
   .rs-note p {
     font-size: 12px;
   }
-  .rs-note small,
-  .rs-metrics {
+  .rs-note small {
     display: none;
   }
   .rs-chosen {
@@ -395,7 +369,7 @@
   }
   .rs-tools {
     left: 50%;
-    bottom: 19.8%;
+    bottom: 16%;
     gap: 8px;
   }
   .rs-tools button {
@@ -406,11 +380,6 @@
   .rs-tools button:first-of-type {
     padding: 0 12px;
   }
-  .rs-drag {
-    font-size: 10px;
-    gap: 5px;
-    margin-right: 3px;
-  }
   .rs-flavors {
     grid-template-columns: repeat(3, 1fr);
     gap: 9px 13px;
@@ -418,12 +387,8 @@
   }
   .rs-flavors button {
     padding-top: 6px;
-    gap: 2px;
     font-size: 11px;
-    min-height: 53px;
-  }
-  .rs-flavors span {
-    font-size: 9px;
+    min-height: 40px;
   }
   .rs-fallback {
     left: 6%;
@@ -433,9 +398,6 @@
   }
 }
 @media (max-width: 360px) {
-  .rs-drag {
-    display: none;
-  }
   .rs-flavors button {
     font-size: 10px;
   }
@@ -454,8 +416,7 @@
 .rs .rs-tools button {
   line-height: 1;
 }
-.rs .rs-tools button svg,
-.rs-drag svg {
+.rs .rs-tools button svg {
   width: 18px;
   height: 18px;
 }
@@ -520,7 +481,7 @@
     height: calc(100% - 98px);
   }
   .flavor-subpage--tobacco .rs-tools {
-    bottom: 18%;
+    bottom: 15%;
   }
   .flavor-subpage--tobacco .rs-fallback {
     top: 56%;

@@ -150,7 +150,7 @@ function print(c: Ctx, mask: Ctx, grain: number) {
     metalnessMap: plate,
   });
 }
-function insignia(c: Ctx, x: number, y: number, s: number) {
+function insignia(c: Ctx, x: number, y: number, s: number, solid = false) {
   c.save();
   c.translate(x, y);
   c.scale(s, s);
@@ -164,12 +164,16 @@ function insignia(c: Ctx, x: number, y: number, s: number) {
     c.quadraticCurveTo(-18, -l * 0.58, 0, -l);
     c.quadraticCurveTo(18, -l * 0.58, 0, -6);
     c.closePath();
-    c.lineWidth = 3;
-    c.stroke();
-    line(c, 0, -7, 0, -l + 9, 2);
+    if (solid) {
+      c.fill();
+    } else {
+      c.lineWidth = 3;
+      c.stroke();
+      line(c, 0, -7, 0, -l + 9, 2);
+    }
     c.restore();
   }
-  line(c, -29, 2, 29, 2, 3);
+  line(c, -29, 2, 29, 2, solid ? 5 : 3);
   line(c, -21, 9, 21, 9, 2.4);
   c.restore();
 }
@@ -310,21 +314,23 @@ function cylinderPrint(slim: boolean, light = false) {
       line(c, 166, 316 + j * 23, 192, 333 + j * 23, 10);
       line(c, 192, 333 + j * 23, 218, 316 + j * 23, 10);
     }
-  }
-  for (const p of slim ? [c, m] : [c]) {
-    p.save();
-    p.translate(w / 2, slim ? 507 : 615);
-    p.rotate(-PI / 2);
-    p.fillStyle = slim ? (p === m ? "white" : "#ffda9a") : "#70151c";
-    text(
-      p,
-      "LUSMIND",
-      0,
-      0,
-      slim ? 'italic 63px "Times New Roman"' : "bold 58px Arial",
-      2,
-    );
-    p.restore();
+    c.save();
+    c.translate(w / 2, 615);
+    c.rotate(-PI / 2);
+    c.fillStyle = "#70151c";
+    text(c, "LUSMIND", 0, 0, "bold 58px Arial", 2);
+    c.restore();
+  } else {
+    // The top of the wrapper texture meets the filter. Face the leaves away
+    // from the gold rings and compensate for the cylinder's UV scale.
+    for (const p of [c, m]) {
+      p.save();
+      p.translate(w / 2, 23);
+      p.scale(1, -0.82);
+      p.fillStyle = p.strokeStyle = p === m ? "white" : "#ffda9a";
+      insignia(p, 0, 0, 1, true);
+      p.restore();
+    }
   }
   const mat = print(c, m, slim ? 13 : 19);
   if (slim) {

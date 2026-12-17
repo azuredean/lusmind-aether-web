@@ -156,21 +156,6 @@ export default function TobaccoPackScene({
                 </button>
               </div>
               <p>{flavor.quickNotes.join("  ·  ")}</p>
-              <div className="rs-metrics">
-                {[
-                  ["Body", flavor.metrics.roastBody],
-                  ["Smoke", flavor.metrics.woodSmoke],
-                  ["Spice", flavor.metrics.aromaticSpice],
-                ].map(([k, v]) => (
-                  <span key={k}>
-                    {k} <b>{v}</b>
-                  </span>
-                ))}
-              </div>
-              <small>
-                {flavor.calibration.recommendedCoil.match(/\d\.\d\s*Ω/)?.[0]}{" "}
-                &nbsp; / &nbsp; {flavor.calibration.thermalWindow}
-              </small>
             </>
           ) : (
             <>
@@ -185,9 +170,6 @@ export default function TobaccoPackScene({
       </div>
       {!failed && (
         <div className="rs-tools">
-          <span className="rs-drag">
-            <Icon d="M3 12h18m-5-5 5 5-5 5M8 7l-5 5 5 5" /> Drag to rotate
-          </span>
           <button
             type="button"
             onClick={() => {
@@ -234,7 +216,6 @@ export default function TobaccoPackScene({
             aria-pressed={index === i}
             onClick={() => onSelectFlavor(index === i ? null : f.id)}
           >
-            <span>{f.code}</span>
             {f.name}
           </button>
         ))}
