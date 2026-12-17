@@ -150,7 +150,7 @@ function print(c: Ctx, mask: Ctx, grain: number) {
     metalnessMap: plate,
   });
 }
-function insignia(c: Ctx, x: number, y: number, s: number, solid = false) {
+function insignia(c: Ctx, x: number, y: number, s: number) {
   c.save();
   c.translate(x, y);
   c.scale(s, s);
@@ -164,16 +164,12 @@ function insignia(c: Ctx, x: number, y: number, s: number, solid = false) {
     c.quadraticCurveTo(-18, -l * 0.58, 0, -l);
     c.quadraticCurveTo(18, -l * 0.58, 0, -6);
     c.closePath();
-    if (solid) {
-      c.fill();
-    } else {
-      c.lineWidth = 3;
-      c.stroke();
-      line(c, 0, -7, 0, -l + 9, 2);
-    }
+    c.lineWidth = 3;
+    c.stroke();
+    line(c, 0, -7, 0, -l + 9, 2);
     c.restore();
   }
-  line(c, -29, 2, 29, 2, solid ? 5 : 3);
+  line(c, -29, 2, 29, 2, 3);
   line(c, -21, 9, 21, 9, 2.4);
   c.restore();
 }
@@ -321,14 +317,25 @@ function cylinderPrint(slim: boolean, light = false) {
     text(c, "LUSMIND", 0, 0, "bold 58px Arial", 2);
     c.restore();
   } else {
-    // The top of the wrapper texture meets the filter. Face the leaves away
-    // from the gold rings and compensate for the cylinder's UV scale.
+    // Gold silhouette of the LM mark in public/favicon.png (64 × 64).
+    // Keep the short inner stem and the extended foot of the L.
+    const lm = new Path2D(
+      "M9 12.5 A3.5 3.5 0 0 1 16 12.5 V44 Q16 48 20 48 H38 " +
+      "A4 4 0 0 1 38 56 H14 Q9 56 9 51 Z " +
+      "M25 39.5 V13 Q25 8.7 29.4 8.7 Q33 8.7 34.2 12 L40 28.4 " +
+      "L45.8 12 Q47 8.7 50.6 8.7 Q55 8.7 55 13 V53 " +
+      "A3 3 0 0 1 49 53 V21.5 L43.3 35.6 Q42.5 38 40 38 " +
+      "Q37.5 38 36.7 35.6 L31 21.5 V39.5 A3 3 0 0 1 25 39.5 Z",
+    );
     for (const p of [c, m]) {
       p.save();
-      p.translate(w / 2, 23);
-      p.scale(1, -0.82);
-      p.fillStyle = p.strokeStyle = p === m ? "white" : "#ffda9a";
-      insignia(p, 0, 0, 1, true);
+      // Read upright on the horizontal sticks, just clear of the filter rings.
+      p.translate(w / 2, 57);
+      p.rotate(-PI / 2);
+      p.scale(1.44, 1.93);
+      p.translate(-32, -32);
+      p.fillStyle = p === m ? "white" : "#ffda9a";
+      p.fill(lm);
       p.restore();
     }
   }
