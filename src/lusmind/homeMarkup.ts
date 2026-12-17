@@ -194,10 +194,15 @@ export const homeMarkup = String.raw`
                 </div>
               </div>
 
-              <a class="flavor-proposition__media reveal reveal--delay-1" href="/flavor" aria-label="Explore the Lusmind flavor system">
+              <div class="flavor-proposition__media reveal reveal--delay-1">
+                <a class="flavor-proposition__image-link" href="/flavor" aria-label="Explore the Lusmind flavor system">
                 <img data-src="/assets/flavor/flavor-streams-1672.webp" data-srcset="/assets/flavor/flavor-streams-960.webp 960w, /assets/flavor/flavor-streams-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 58vw" alt="Transparent flavor streams carrying citrus, berry, botanical and tobacco notes" width="1672" height="941" loading="lazy" decoding="async" />
-                <span class="flavor-proposition__caption"><span>Flavor is the system</span><span>Profile · Device · Market</span></span>
-              </a>
+                </a>
+                <nav class="flavor-proposition__destinations" aria-label="Explore flavor collections">
+                  <a class="flavor-proposition__destination" href="/flavor/tobacco"><span>Tobacco flavors</span><span class="flavor-proposition__arrow" aria-hidden="true">↗</span></a>
+                  <a class="flavor-proposition__destination" href="/flavor/next-gen"><span>Next-gen vape flavors</span><span class="flavor-proposition__arrow" aria-hidden="true">↗</span></a>
+                </nav>
+              </div>
 
               <p class="flavor-proposition__description reveal reveal--delay-2">At Lusmind, flavor is not a final layer added to hardware. It is a system that connects sensory architecture, formulation, delivery behavior and market fit.</p>
 
