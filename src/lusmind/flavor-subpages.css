@@ -29,12 +29,14 @@
 /* ---- Upgrade /flavor 2-Column Flavor Families Bar into Interactive Portals ---- */
 
 .flavor-page .flavor-principles.flavor-principles--interactive {
+  --flavor-tobacco-tint: 35 62% 57%;
+  --flavor-nextgen-tint: 181 54% 48%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  background: #eff1ec;
+  background: transparent;
 }
 
 .flavor-page .flavor-principles--interactive span {
@@ -45,6 +47,7 @@
 }
 
 .flavor-principles--interactive .flavor-principles__link {
+  --destination-tint: var(--flavor-tobacco-tint);
   position: relative;
   display: flex;
   height: 66px;
@@ -55,6 +58,7 @@
   padding: 0 clamp(20px, 3.6vw, 48px);
   border-right: 1px solid var(--border);
   color: #1c221b;
+  background: hsl(var(--destination-tint) / 0.24);
   text-decoration: none;
   overflow: hidden;
   transition:
@@ -63,6 +67,7 @@
 }
 
 .flavor-principles--interactive .flavor-principles__link:last-child {
+  --destination-tint: var(--flavor-nextgen-tint);
   border-right: 0;
 }
 
@@ -79,21 +84,16 @@
 }
 
 .flavor-principles__link--tobacco::before {
-  background: #a31927;
+  background: hsl(var(--destination-tint) / 0.7);
 }
 
 .flavor-principles__link--vape::before {
-  background: #8dbb00;
+  background: hsl(var(--destination-tint) / 0.7);
 }
 
-.flavor-principles__link--tobacco:hover {
-  color: #f7f4ec;
-  background: #120c0d;
-}
-
-.flavor-principles__link--vape:hover {
-  color: #11160f;
-  background: #e5ecd9;
+.flavor-principles--interactive .flavor-principles__link:hover,
+.flavor-principles--interactive .flavor-principles__link:focus-visible {
+  background: hsl(var(--destination-tint) / 0.38);
 }
 
 .flavor-principles--interactive .flavor-principles__link:hover::before {
@@ -153,15 +153,15 @@
 }
 
 .flavor-principles__link--tobacco:hover .flavor-principles__cta {
-  border-color: rgba(242, 237, 226, 0.34);
-  background: #a31927;
-  color: #fff;
+  border-color: rgba(19, 24, 18, 0.3);
+  background: hsl(var(--destination-tint) / 0.38);
+  color: var(--ink);
   transform: translateX(3px);
 }
 
 .flavor-principles__link--vape:hover .flavor-principles__cta {
   border-color: rgba(17, 22, 15, 0.36);
-  background: var(--acid);
+  background: hsl(var(--destination-tint) / 0.38);
   color: var(--ink);
   transform: translateX(3px);
 }

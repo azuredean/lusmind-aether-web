@@ -4085,8 +4085,6 @@ body.is-locked:not(.is-menu-open) .site-shell {
 
 .flavor-proposition.positioning,
 .flavor-proposition.positioning.is-bg-ready {
-  --flavor-tobacco-tint: 35 62% 57%;
-  --flavor-nextgen-tint: 181 54% 48%;
   overflow: clip;
   padding: clamp(76px, 9vw, 132px) 0;
   background:
@@ -4158,8 +4156,10 @@ body.is-locked:not(.is-menu-open) .site-shell {
 }
 
 .flavor-proposition__image-link {
+  position: absolute;
+  inset: 0;
   display: block;
-  height: 100%;
+  height: auto;
 }
 
 .flavor-proposition__image-link:hover img {
@@ -4175,6 +4175,8 @@ body.is-locked:not(.is-menu-open) .site-shell {
 }
 
 .flavor-proposition__destinations {
+  --flavor-tobacco-tint: 35 62% 57%;
+  --flavor-nextgen-tint: 181 54% 48%;
   position: absolute;
   right: 0;
   bottom: 0;
@@ -4183,7 +4185,7 @@ body.is-locked:not(.is-menu-open) .site-shell {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--border);
-  background: var(--white);
+  background: transparent;
 }
 
 .flavor-proposition__destination {
@@ -4247,6 +4249,10 @@ body.is-locked:not(.is-menu-open) .site-shell {
 }
 
 @media (max-width: 640px) {
+  .flavor-proposition__destinations {
+    --destination-height: 76px;
+  }
+
   .flavor-proposition__destination {
     min-height: 76px;
     padding: 14px 16px;
@@ -4975,12 +4981,15 @@ body.is-locked:not(.is-menu-open) .site-shell {
   }
 
   .flavor-proposition__image-link {
+    position: relative;
+    inset: auto;
     height: auto;
     aspect-ratio: 1672 / 941;
   }
 
   .flavor-proposition__destinations {
     position: relative;
+    margin-top: calc(-1 * (var(--destination-height, 88px) + 1px));
   }
 
   .flavor-proposition__system > div {
